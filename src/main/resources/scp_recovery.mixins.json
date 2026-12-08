@@ -1,0 +1,23 @@
+{
+	"required": true,
+	"package": "com.daver.scp.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"client": [
+		"GameRendererAccessor",
+		"PostEffectProcessorAccessor",
+		"GameRendererFovMixin",
+		"KeyboardInputMixin",
+		"PlayerSkinMixin",
+		"InGameHudMixin",
+		"FogMixin",
+		"SkyMixin", "SunriseGlowMixin",
+		"TitleScreenSwapMixin",
+		"FrameCaptureMixin",
+		"HeldItemRendererMixin",
+		"GunInputMixin",
+		"CameraMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

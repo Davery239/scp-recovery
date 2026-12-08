@@ -1,0 +1,12 @@
+{
+	"entity.scp_recovery.scp096": "SCP-096",
+	"entity.scp_recovery.helicopter": "Helicopter",
+	"entity.scp_recovery.soldier": "Soldier",
+	"item.scp_recovery.rifle": "Squad Rifle",
+	"item.scp_recovery.hikers_camera": "Hikers' Camera",
+	"item.scp_recovery.hikers_camera_on": "Hikers' Camera (on)",
+	"key.scp_recovery.lookdown": "Look down (hold)",
+	"key.scp_recovery.reload": "Reload rifle",
+	"key.categories.scp_recovery": "SCP: Recovery",
+	"generator.scp_recovery.scp_mountain": "SCP Mountains"
+}

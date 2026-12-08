@@ -1,0 +1,17 @@
+{
+ "_about": "Six hard lines for the voice audition (2 December 2026). 'say' is the line rewritten for speech; 'feel' is the direction given to voices that accept one; 'exaggeration' and 'cfg' are Chatterbox's emotion strength and pace settings.",
+ "voices": {
+  "CAPTAIN": "A British man in his fifties, a calm, dry, deep voice with authority. A seasoned military officer.",
+  "KOVAČ": "A man of fifty with a low, rough, gravelly voice and a slight Eastern European accent. Quiet, tired, kind underneath.",
+  "TOMMO": "A young American man in his twenties, quick, bright and cheeky, a born joker.",
+  "DANA": "A young American woman of about twenty, light voice, earnest and nervous."
+ },
+ "lines": [
+  {"id": "1-shout", "who": "CAPTAIN", "text": "Go! Off the ramp! Stay low!", "say": "GO! Off the ramp! Stay LOW!", "feel": "Shouting at the top of his voice over a helicopter and a snowstorm. Urgent, commanding.", "exaggeration": 0.9, "cfg": 0.4},
+  {"id": "2-whisper", "who": "KOVAČ", "text": "Steady. Breathe.", "say": "Steady... breathe.", "feel": "Whispering, very close to someone's ear in the dark, calm and slow so they do not panic.", "exaggeration": 0.3, "cfg": 0.3},
+  {"id": "3-joke", "who": "TOMMO", "text": "Ten bucks says it's smaller than they said. New guy, you in?", "say": "Ten bucks. Ten bucks says it's smaller than they said. New guy... you in?", "feel": "Grinning, showing off, daring the new man into a bet. Playful, fast, a laugh in the voice.", "exaggeration": 0.75, "cfg": 0.35},
+  {"id": "4-fear", "who": "DANA", "text": "I'm okay. I'm okay. I'm— I'm not okay.", "say": "I'm okay. I'm okay. I'm... I'm not okay.", "feel": "Close to tears, breathing fast, trying to hold it together and failing on the last words. Voice shaking.", "exaggeration": 0.8, "cfg": 0.3},
+  {"id": "5-dry", "who": "KOVAČ", "text": "A warm lobster.", "say": "A warm lobster.", "feel": "Completely deadpan, with the faintest hidden smile. Short and flat on purpose.", "exaggeration": 0.35, "cfg": 0.5},
+  {"id": "6-farewell", "who": "KOVAČ", "text": "The photo. Her name's Ana. Hold on to it.", "say": "The photo... her name is Ana. Hold on to it.", "feel": "A dying man's last request over the radio. Out of breath, in pain, holding back tears, every word matters.", "exaggeration": 0.65, "cfg": 0.3}
+ ]
+}

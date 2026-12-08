@@ -1,0 +1,303 @@
+{
+ "_about": "Timed lines for Mission 1. Each line: at (seconds from scene start), do (sub, subR, snd, card, hint, ui, fade), plus its fields. Optional when: bet=1 / bet!=1.",
+ "s1": [
+  {
+   "at": 2,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Eyes up. Two minutes to the drop.",
+   "secs": 4
+  },
+  {
+   "at": 6.5,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Two minutes, sir? I have not even finished my coffee.",
+   "secs": 4.5
+  },
+  {
+   "at": 11.5,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Then drink faster, Reyes. And whatever you hear out there, you do not look.",
+   "secs": 5.5
+  },
+  {
+   "at": 17.5,
+   "do": "sub",
+   "who": "DANA",
+   "text": "...Is it true it just sits there?",
+   "secs": 3.5
+  },
+  {
+   "at": 21.5,
+   "do": "sub",
+   "who": "KOVAČ",
+   "text": "Until someone looks. Then it doesn't.",
+   "secs": 4
+  },
+  {
+   "at": 27,
+   "do": "snd",
+   "name": "boom",
+   "vol": 0.5,
+   "pitch": 1.4
+  },
+  {
+   "at": 29,
+   "do": "fade",
+   "percent": 100,
+   "secs": 1.2
+  }
+ ],
+ "s2": [
+  {
+   "at": 14,
+   "do": "snd",
+   "name": "wind_loop",
+   "vol": 0.5,
+   "pitch": 1.0
+  }
+ ],
+ "s3": [
+  {
+   "at": 4,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Ten bucks says it is smaller than they said.",
+   "secs": 4
+  },
+  {
+   "at": 8.5,
+   "do": "sub",
+   "who": "KOVAČ",
+   "text": "Ten bucks says you will not be around to collect.",
+   "secs": 4
+  },
+  {
+   "at": 24,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Sergeant, what happens if we do look?",
+   "secs": 4
+  },
+  {
+   "at": 28.5,
+   "do": "sub",
+   "who": "KOVAČ",
+   "text": "You do not. We have been over this.",
+   "secs": 4
+  },
+  {
+   "at": 34,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "Zulu Nine Alpha to Control, on foot, three minutes out.",
+   "secs": 5
+  },
+  {
+   "at": 39.5,
+   "do": "snd",
+   "name": "radio_static",
+   "vol": 0.5,
+   "pitch": 1.0
+  },
+  {
+   "at": 39.5,
+   "do": "sub",
+   "who": "OFFICER",
+   "text": "[static] ...Control copies. Proceed. Good luck, Zulu.",
+   "secs": 5
+  },
+  {
+   "at": 55,
+   "do": "snd",
+   "name": "radio_static",
+   "vol": 0.35,
+   "pitch": 1.0
+  },
+  {
+   "at": 55,
+   "do": "sub",
+   "who": "OFFICER",
+   "text": "Vector clear.",
+   "secs": 2.5
+  },
+  {
+   "at": 70,
+   "do": "snd",
+   "name": "radio_static",
+   "vol": 0.35,
+   "pitch": 1.0
+  },
+  {
+   "at": 70,
+   "do": "sub",
+   "who": "OFFICER",
+   "text": "Maintain spacing.",
+   "secs": 2.5
+  }
+ ],
+ "s4": [
+  {
+   "at": 1,
+   "do": "sub",
+   "who": "KOVAČ",
+   "text": "Take this. Safety is off, so point it away from me.",
+   "secs": 4.5
+  },
+  {
+   "at": 6,
+   "do": "hint",
+   "text": "LEFT CLICK TO FIRE.  RIGHT CLICK TO AIM.  [R] TO RELOAD.",
+   "secs": 10
+  },
+  {
+   "at": 6.5,
+   "do": "ui",
+   "k": "obj",
+   "text": "Hit the three targets.",
+   "a": 0,
+   "b": 0
+  },
+  {
+   "at": 7,
+   "do": "sub",
+   "who": "KOVAČ",
+   "text": "Three targets. Take your time.",
+   "secs": 3.5
+  }
+ ],
+ "s5": [
+  {
+   "at": 0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Listen up. Reyes, Whitlock, you are with me. We take the hood down to the hut.",
+   "secs": 5
+  },
+  {
+   "at": 5.5,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Kovač, Four: you hold this ridge and watch the hollow until we come back.",
+   "secs": 5
+  },
+  {
+   "at": 11,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "If it turns, you look at your boots. Nobody looks at its face. Understood?",
+   "secs": 6
+  },
+  {
+   "at": 17,
+   "do": "hint",
+   "text": "HOLD [C] TO LOOK DOWN",
+   "secs": 20
+  }
+ ],
+ "s6": [
+  {
+   "at": 10,
+   "do": "sub",
+   "who": "KOVAČ",
+   "text": "Steady. Breathe.",
+   "secs": 4
+  },
+  {
+   "at": 25,
+   "do": "snd",
+   "name": "scrape",
+   "vol": 0.6,
+   "pitch": 1.0
+  },
+  {
+   "at": 30,
+   "do": "snd",
+   "name": "sob",
+   "vol": 0.7,
+   "pitch": 1.0
+  },
+  {
+   "at": 43,
+   "do": "snd",
+   "name": "radio_static",
+   "vol": 0.4,
+   "pitch": 1.0
+  },
+  {
+   "at": 43,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "Closing in. If I stop talking, nobody looks.",
+   "secs": 4.5
+  },
+  {
+   "at": 49,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "Captain, there is a photo in the rubble. Old Polaroid.",
+   "secs": 4
+  },
+  {
+   "at": 53.5,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "Leave it, Reyes. Hood first.",
+   "secs": 3.5
+  },
+  {
+   "at": 57.5,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "Hang on. There is a face on it...",
+   "secs": 3
+  }
+ ],
+ "s7a": [
+  {
+   "at": 3,
+   "do": "ui",
+   "k": "quiet",
+   "text": "",
+   "a": 1,
+   "b": 0
+  },
+  {
+   "at": 4.4,
+   "do": "ui",
+   "k": "zoom",
+   "text": "",
+   "a": 38,
+   "b": 200
+  },
+  {
+   "at": 4.2,
+   "do": "snd",
+   "name": "gargle",
+   "vol": 0.9,
+   "pitch": 1.0
+  },
+  {
+   "at": 4.2,
+   "do": "hint",
+   "text": "HOLD [C] TO LOOK DOWN",
+   "secs": 30
+  },
+  {
+   "at": 11.6,
+   "do": "snd",
+   "name": "radio_static",
+   "vol": 0.8,
+   "pitch": 1.0
+  },
+  {
+   "at": 28,
+   "do": "sub",
+   "who": "OFFICER",
+   "text": "Zulu Nine Alpha, report.",
+   "secs": 3
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+# build output and Gradle caches
+.gradle/
+build/
+out/
+bin/
+.idea/
+*.iml
+.vscode/
+
+# Minecraft run folders (worlds, logs, settings, test recordings)
+run/
+run-client/
+
+# scratch: previews, compiled test/tool output, old backups
+/prev_*.png
+tools/**/out/
+__pycache__/
+*.pyc
+tools/*_before_*.java.txt
+
+# never commit secrets
+.env
+.env.*
+*.key
+*.pem

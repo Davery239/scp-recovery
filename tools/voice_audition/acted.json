@@ -1,0 +1,271 @@
+{
+ "_about": "Lines voiced with Qwen3-TTS: how each is said (say), the direction (feel) and how loud it should be (level, dB). Keys are 'SPEAKER|text' exactly as in mission1.json.",
+ "voices": {
+  "CAPTAIN": "A British man in his fifties with a calm, dry, deep voice of quiet authority. A seasoned military officer.",
+  "TOMMO": "A young American man in his twenties with an ordinary mid-low male speaking voice, relaxed in the chest, quick and cheeky. A born joker. Not high-pitched.",
+  "DANA": "A young American woman of about twenty with a light, soft voice, earnest and a little nervous.",
+  "WALKER": "An American man of fifty with a low, rough, gravelly voice, worn down by years in the field. Quiet and tired.",
+  "FOUR": "A young American man of about twenty-two with a plain, steady, slightly reserved voice. The new recruit."
+ },
+ "sample": "We keep the line open and we keep it short. Nobody wanders off. Eyes on the person in front of you. If you are cold, say so.",
+ "lines": {
+  "CAPTAIN|Listen up. Orders from Control. From me, not from Reed.": {
+   "say": "Listen up! Orders from Control. From me... not from Reed.",
+   "feel": "Raising his voice over helicopter noise to get the squad's attention. Brisk and dry, with a flat jab at the end.",
+   "level": -17
+  },
+  "CAPTAIN|Priority one: the hikers' camera. Priority two... the subject.": {
+   "say": "Priority one: the hikers' camera. Priority two... the subject.",
+   "feel": "A military briefing, slow and deliberate, weighing every word, a heavy pause before the last two words.",
+   "level": -19
+  },
+  "TOMMO|Hold up. The camera's priority one? Over the actual thing we're flying up there for?": {
+   "say": "Hold up, hold up. The camera's priority one? Over the actual thing we're flying up there for?",
+   "feel": "Interrupting, disbelieving, half laughing, voice climbing with every question.",
+   "level": -18
+  },
+  "CAPTAIN|Over all of us, Reed. Nobody turns that camera on. Nobody.": {
+   "say": "Over all of us, Reed. Nobody turns that camera on. Nobody.",
+   "feel": "Cutting him off. Low, hard and final. Not shouting; colder than shouting. The last word lands alone.",
+   "level": -17
+  },
+  "DANA|...Did they, um. Did they say what's on it?": {
+   "say": "Did they, um... did they say what's on it?",
+   "feel": "Small and hesitant after a long silence, afraid of the answer. Spoken low and soft, close to a murmur, in her ordinary lower register. Never high or squeaky.",
+   "level": -23,
+   "pitch_to": 268
+  },
+  "CAPTAIN|Its face. That's all you need to know about the camera.": {
+   "say": "Its face. ... That's all you need to know about the camera.",
+   "feel": "Very quiet and grave. A long pause after the first two words. He has seen what this does.",
+   "level": -22
+  },
+  "WALKER|Whitlock. Nobody is asking you to look. Only to carry the bag.": {
+   "say": "Whitlock. ... Nobody is asking you to look. Only to carry the bag.",
+   "feel": "Quiet and gentle after a long grave silence, steadying a frightened young soldier. Slow, kind, no smile.",
+   "level": -22
+  },
+  "DANA|Okay. ...Just the bag.": {
+   "say": "Okay. ... Just the bag.",
+   "feel": "Barely above a whisper, trying to believe it, a shaky breath out.",
+   "level": -24
+  },
+  "TOMMO|Whoa! Okay. Okay, that was my stomach. Still up there somewhere.": {
+   "say": "Whoa! Okay, okay... that was my stomach. Still up there somewhere.",
+   "feel": "Startled by a sudden drop, then a shaky nervous laugh at himself. Not performing yet, just rattled.",
+   "level": -19
+  },
+  "TOMMO|Come on, look at us. Ten bucks says it's smaller than they said.": {
+   "say": "Come on, look at us. ... Ten bucks says it's smaller than they said.",
+   "feel": "Trying to lift a frightened squad, warm and a bit nervous at first, the swagger and grin coming back by the end.",
+   "level": -19
+  },
+  "WALKER|Don't.": {
+   "say": "Don't.",
+   "feel": "One flat, quiet word of warning. No anger, just weight.",
+   "level": -21
+  },
+  "TOMMO|Didn't ask you, Sarge. New guy. You in?": {
+   "say": "Didn't ask you, Sarge. ... New guy. You in?",
+   "feel": "Cheeky and quick back at his sergeant, then leaning in, daring the new man, grinning.",
+   "level": -18
+  },
+  "FOUR|You're on, Reed.": {
+   "say": "You're on, Reed.",
+   "feel": "Accepting a dare, with a small confident smile.",
+   "level": -19
+  },
+  "FOUR|Keep your ten. You'll need it for the wedding.": {
+   "say": "Keep your ten. You'll need it for the wedding.",
+   "feel": "Dry and quietly teasing.",
+   "level": -19
+  },
+  "TOMMO|Heh. Sarge, you heard him. Ten bucks.": {
+   "say": "Heh. Sarge, you heard him. Ten bucks.",
+   "feel": "Smug and amused, a low chuckle in his normal speaking voice, grinning at his sergeant. Relaxed, not shouting, not excited. Same easy mid-low voice as always.",
+   "level": -17
+  },
+  "TOMMO|Oh, the new guy has jokes. I hate him already.": {
+   "say": "Oh-ho, the new guy has jokes. I hate him already.",
+   "feel": "Mock offended, laughing as he says it.",
+   "level": -18
+  },
+  "TOMMO|...Strong silent type. Great. Another Walker.": {
+   "say": "...Strong silent type. Great. Another Walker.",
+   "feel": "Deflated after waiting for an answer that never came, sighing, sarcastic.",
+   "level": -20
+  },
+  "WALKER|There. By the wall. Never look higher than its shoulders.": {
+   "say": "There. By the wall... Never look higher than its shoulders.",
+   "feel": "Lying in the snow beside a young soldier, speaking low and close so nothing below can hear. Slow, steady, a quiet warning. Not a whisper, just very quiet.",
+   "level": -21
+  },
+  "WALKER|Steady. Breathe.": {
+   "say": "Steady. Breathe.",
+   "feel": "Low and calm, almost gentle, steadying a nervous young soldier lying next to him.",
+   "level": -22
+  },
+  "TOMMO|\"Dear Maria and Steve. When I first met Steve...\"": {
+   "say": "Dear Maria and Steve. When I first met Steve...",
+   "feel": "Quietly reading out his best-man wedding speech to himself on the radio while walking, half-joking, a little proud of it. Soft, relaxed, his normal mid-low voice.",
+   "level": -19
+  },
+  "CAPTAIN|Reed.": {
+   "say": "Reed.",
+   "feel": "One flat, quiet word of warning over the radio. Dry and tired. Not angry.",
+   "level": -19
+  },
+  "TOMMO|Practising. Quietly.": {
+   "say": "Practising. Quietly.",
+   "feel": "Caught out, mildly sheepish, a small grin in his voice. Quiet. His normal easy mid-low voice.",
+   "level": -19
+  },
+  "DANA|Thirty metres. Twenty-nine. Twenty-eight.": {
+   "say": "Thirty metres. Twenty-nine. Twenty-eight.",
+   "feel": "Counting the distance down very quietly on the radio, breathing a little fast, trying to stay calm. Soft and tense.",
+   "level": -19
+  },
+  "WALKER|Hale. If I ever say \"run\", you do not think. You run.": {
+   "say": "Hale. If I ever say run... you do not think. You run.",
+   "feel": "Low, serious and slow, every word deliberate. A veteran giving the one order that matters. Quiet, not a whisper.",
+   "level": -21
+  },
+  "FOUR|And you?": {
+   "say": "And you?",
+   "feel": "A quiet, genuine question, a little worried for the older man. Low voice, lying in the snow.",
+   "level": -21
+  },
+  "FOUR|Understood.": {
+   "say": "Understood.",
+   "feel": "Quiet and steady, taking the order seriously. Low voice.",
+   "level": -21
+  },
+  "WALKER|I am old. Old men walk.": {
+   "say": "I am old. Old men walk.",
+   "feel": "Dry, tired, the ghost of a smile. Quiet and low. A man who has made peace with it.",
+   "level": -21
+  },
+  "WALKER|Good.": {
+   "say": "Good.",
+   "feel": "One quiet, approving word. Low and gruff.",
+   "level": -22
+  },
+  "CAPTAIN|Closing in. If I stop talking, nobody looks.": {
+   "say": "Closing in. If I stop talking... nobody looks.",
+   "feel": "Very quiet and controlled on the radio, close to the danger. Calm authority, slow.",
+   "level": -19
+  },
+  "DANA|It sounds like a person.": {
+   "say": "It sounds like a person.",
+   "feel": "A hushed, frightened murmur on the radio, almost to herself. Soft and shaky.",
+   "level": -20
+  },
+  "TOMMO|Captain. Something in the snow. Black. Plastic.": {
+   "say": "Captain. Something in the snow... Black. Plastic.",
+   "feel": "Quiet and curious on the radio, crouching to look at something. Calm, his normal mid-low voice.",
+   "level": -19
+  },
+  "TOMMO|It's a camera. It's the camera.": {
+   "say": "It's a camera. It's the camera.",
+   "feel": "A quiet realisation, a little excited under his breath, but still hushed. His normal mid-low voice, not high.",
+   "level": -19
+  },
+  "CAPTAIN|Bag it. Do not turn it on.": {
+   "say": "Bag it. Do not turn it on.",
+   "feel": "Quiet, firm, a clear order on the radio. Each word weighted.",
+   "level": -19
+  },
+  "TOMMO|Battery's still at thirty percent. Huh.": {
+   "say": "Battery's still at thirty percent. Huh.",
+   "feel": "Idly surprised, half to himself, quiet and casual. His normal mid-low voice.",
+   "level": -19
+  },
+  "CAPTAIN|Reed. Bag it.": {
+   "say": "Reed. Bag it.",
+   "feel": "Quiet but harder now, losing patience. Flat and dry on the radio.",
+   "level": -18
+  },
+  "TOMMO|Yeah. Yeah, bagging it.": {
+   "say": "Yeah. Yeah, bagging it.",
+   "feel": "Quick, quiet, a little guilty, brushing it off. His normal mid-low voice.",
+   "level": -19
+  },
+  "TOMMO|I just want to know if I won.": {
+   "say": "I just want to know if I won.",
+   "feel": "Very quiet, almost tender, a small smile in his voice, talking to himself as he looks at a little screen. Calm and soft, his normal mid-low voice.",
+   "level": -19
+  },
+  "CAPTAIN|Reed. What did you do.": {
+   "say": "Reed... What did you do.",
+   "feel": "Barely above a whisper on the radio, cold and slow, realising something terrible has happened. Not a question.",
+   "level": -19
+  },
+  "CAPTAIN|Contact! Weapons free! Eyes down! Eyes DOWN!": {
+   "say": "Contact! Weapons free! Eyes down! Eyes DOWN!",
+   "feel": "Shouting orders into the radio over gunfire, urgent and commanding, a deep strong voice. Fast.",
+   "level": -15
+  },
+  "DANA|It's coming— it's coming at me—": {
+   "say": "It's coming... it's coming at me!",
+   "feel": "Terrified, breathless, panicking on the radio, her voice breaking. Fast.",
+   "level": -16
+  },
+  "DANA|Oh no. Oh no, no—": {
+   "say": "Oh no. Oh no, no, no!",
+   "feel": "Pure terror, desperate and breaking, on the radio. Fast and breathless.",
+   "level": -16
+  },
+  "CAPTAIN|Reed, run! Get away from—": {
+   "say": "Reed, run! Get away from it!",
+   "feel": "Shouting a desperate order over the radio, strained, deep voice. Fast.",
+   "level": -15
+  },
+  "TOMMO|Four! Sarge! Help me! I'm coming up! I'm coming to you!": {
+   "say": "Four! Sarge! Help me! I'm coming up! I'm coming to you!",
+   "feel": "Running uphill and panicking, shouting breathlessly into the radio, desperate. Still his own mid-low voice, shouting, not shrieking.",
+   "level": -15
+  },
+  "WALKER|No. No, Reed, not this way—": {
+   "say": "No. No, Reed, not this way...",
+   "feel": "Low and horrified, under his breath, watching something terrible come towards him. Rough and quiet.",
+   "level": -19
+  },
+  "WALKER|Hale. It is following him. To us.": {
+   "say": "Hale. It is following him... To us.",
+   "feel": "Very low and grim, slow, stating a terrible fact. Rough gravelly voice, quiet.",
+   "level": -19
+  },
+  "WALKER|Run.": {
+   "say": "Run.",
+   "feel": "One word, low, hard and urgent. Not shouted. A command.",
+   "level": -17
+  }
+ },
+ "tags": {
+  "TOMMO": "tommo-lower"
+ },
+ "_pitch": "Median pitch each character's takes must stay within, in Hz. A take outside it sounds like somebody else.",
+ "pitch": {
+  "CAPTAIN": [
+   70,
+   120
+  ],
+  "TOMMO": [
+   110,
+   185
+  ],
+  "DANA": [
+   175,
+   290
+  ],
+  "WALKER": [
+   65,
+   125
+  ],
+  "FOUR": [
+   90,
+   165
+  ]
+ },
+ "_pitch_to": "Optional per line: if no take came out inside the character's pitch range, the chosen take is lowered to this pitch (Hz), keeping the voice's character and timing."
+}

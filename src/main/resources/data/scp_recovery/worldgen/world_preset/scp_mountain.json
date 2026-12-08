@@ -1,0 +1,16 @@
+{
+	"dimensions": {
+		"minecraft:overworld": {
+			"type": "scp_recovery:mountain",
+			"generator": {
+				"type": "scp_recovery:mountain",
+				"biome_source": {
+					"type": "scp_recovery:height",
+					"valley": "minecraft:snowy_taiga",
+					"slope": "minecraft:snowy_slopes",
+					"peak": "minecraft:frozen_peaks"
+				}
+			}
+		}
+	}
+}

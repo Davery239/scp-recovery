@@ -1,0 +1,1715 @@
+{
+ "_about": "GENERATED for S0..S8 by tools/build_script.py from mission-1-v2-script.md (do not edit by hand). Line actions: sub, subR, choice, use, gate, rifle, targets, snd, card, hint, ui, fade.",
+ "s0": [
+  {
+   "at": 3.0,
+   "do": "sub",
+   "who": "",
+   "text": "[archived audio. planning session.]",
+   "secs": 3.6
+  },
+  {
+   "at": 6.0,
+   "do": "sub",
+   "who": "DR. ██████",
+   "text": "Two hikers. Eleven days ago. One came down the mountain. One did not.",
+   "secs": 5.7
+  },
+  {
+   "at": 12.0,
+   "do": "sub",
+   "who": "VOICE 2",
+   "text": "And the one who came down?",
+   "secs": 3.0
+  },
+  {
+   "at": 15.0,
+   "do": "sub",
+   "who": "DR. ██████",
+   "text": "Told the police about something pale, crying, by an old hut. Then he died.",
+   "secs": 6.0
+  },
+  {
+   "at": 21.0,
+   "do": "sub",
+   "who": "VOICE 2",
+   "text": "How?",
+   "secs": 2.4
+  },
+  {
+   "at": 23.0,
+   "do": "sub",
+   "who": "DR. ██████",
+   "text": "In a locked room, forty kilometres from that mountain. It came for him.",
+   "secs": 5.8
+  },
+  {
+   "at": 29.0,
+   "do": "sub",
+   "who": "DR. ██████",
+   "text": "He had a camera. Four photographs. Nobody has found it.",
+   "secs": 4.8
+  },
+  {
+   "at": 35.0,
+   "do": "sub",
+   "who": "VOICE 2",
+   "text": "So we send a team for the camera.",
+   "secs": 3.5
+  },
+  {
+   "at": 38.0,
+   "do": "sub",
+   "who": "DR. ██████",
+   "text": "For both. But understand: the camera matters more than the creature.",
+   "secs": 5.7
+  },
+  {
+   "at": 45.0,
+   "do": "sub",
+   "who": "DR. ██████",
+   "text": "One of those photographs on one phone, and thousands of people become its targets.",
+   "secs": 6.0
+  },
+  {
+   "at": 52.0,
+   "do": "sub",
+   "who": "VOICE 2",
+   "text": "And the thing itself?",
+   "secs": 2.7
+  },
+  {
+   "at": 55.0,
+   "do": "sub",
+   "who": "DR. ██████",
+   "text": "Calm, as long as nobody sees its face. Bag the head from behind. Never look up.",
+   "secs": 6.0
+  },
+  {
+   "at": 62.0,
+   "do": "sub",
+   "who": "VOICE 2",
+   "text": "Who's going?",
+   "secs": 2.4
+  },
+  {
+   "at": 65.0,
+   "do": "sub",
+   "who": "DR. ██████",
+   "text": "Zulu Nine-A. Five of them. One is new.",
+   "secs": 3.8
+  },
+  {
+   "at": 70.0,
+   "do": "sub",
+   "who": "VOICE 2",
+   "text": "Is that wise?",
+   "secs": 2.4
+  },
+  {
+   "at": 73.0,
+   "do": "sub",
+   "who": "DR. ██████",
+   "text": "None of this is wise. It is necessary.",
+   "secs": 3.8
+  }
+ ],
+ "s1": [
+  {
+   "at": 1.0,
+   "do": "sub",
+   "who": "",
+   "text": "[rotor noise. the cabin shudders.]",
+   "secs": 3.5
+  },
+  {
+   "at": 3.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Okay. \"Dear Maria and... Steve.\" Is it Steve? It's Steve.",
+   "secs": 5.0
+  },
+  {
+   "at": 8.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "You don't know your sister's fiancé's name?",
+   "secs": 4.1
+  },
+  {
+   "at": 11.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "I know his name. I just don't respect it.",
+   "secs": 4.0
+  },
+  {
+   "at": 15.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "He has been writing that wedding speech for three months.",
+   "secs": 5.0
+  },
+  {
+   "at": 19.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Four months, Sarge. Greatness takes time.",
+   "secs": 4.0
+  },
+  {
+   "at": 23.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Listen up. Orders from Control. From me, not from Reed.",
+   "secs": 4.8
+  },
+  {
+   "at": 28.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Priority one: the hikers' camera. Priority two... the subject.",
+   "secs": 5.3,
+   "after": 0.45
+  },
+  {
+   "at": 33.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Hold up. The camera's priority one? Over the actual thing we're flying up there for?",
+   "secs": 6.0,
+   "after": -0.15
+  },
+  {
+   "at": 37.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Over all of us, Reed. Nobody turns that camera on. Nobody.",
+   "secs": 5.0,
+   "after": -0.3
+  },
+  {
+   "at": 42.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "...Did they, um. Did they say what's on it?",
+   "secs": 4.1,
+   "after": 1.3
+  },
+  {
+   "at": 45.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Its face. That's all you need to know about the camera.",
+   "secs": 4.8,
+   "after": 0.9
+  },
+  {
+   "at": 45.5,
+   "do": "sub",
+   "who": "",
+   "text": "[nobody talks. only the rotor.]",
+   "secs": 3.3,
+   "after": 1.0
+  },
+  {
+   "at": 46.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Whitlock. Nobody is asking you to look. Only to carry the bag.",
+   "secs": 5.3,
+   "after": 3.2
+  },
+  {
+   "at": 46.5,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Okay. ...Just the bag.",
+   "secs": 2.8,
+   "after": 0.8
+  },
+  {
+   "at": 47.0,
+   "do": "sub",
+   "who": "",
+   "text": "[the helicopter drops. everyone grabs for a strap.]",
+   "secs": 4.6,
+   "after": 1.3
+  },
+  {
+   "at": 47.5,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Whoa! Okay. Okay, that was my stomach. Still up there somewhere.",
+   "secs": 5.4,
+   "after": 1.6
+  },
+  {
+   "at": 48.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Come on, look at us. Ten bucks says it's smaller than they said.",
+   "secs": 5.4,
+   "after": 0.7
+  },
+  {
+   "at": 49.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Don't.",
+   "secs": 2.4,
+   "after": -0.2
+  },
+  {
+   "at": 50.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Didn't ask you, Sarge. New guy. You in?",
+   "secs": 3.8,
+   "after": 0.1
+  },
+  {
+   "at": 50.2,
+   "do": "choice",
+   "id": "c1",
+   "a": "You're on.",
+   "b": "Keep your money.",
+   "c": "Say nothing.",
+   "answerAt": 55.0
+  },
+  {
+   "at": 55.0,
+   "do": "sub",
+   "who": "FOUR",
+   "text": "You're on, Reed.",
+   "secs": 2.4,
+   "when": "c1=1",
+   "after": 0.15
+  },
+  {
+   "at": 55.0,
+   "do": "sub",
+   "who": "FOUR",
+   "text": "Keep your ten. You'll need it for the wedding.",
+   "secs": 4.3,
+   "when": "c1=2",
+   "after": 0.15
+  },
+  {
+   "at": 55.0,
+   "do": "sub",
+   "who": "",
+   "text": "[you say nothing.]",
+   "secs": 2.5,
+   "when": "c1=3",
+   "after": 0.2
+  },
+  {
+   "at": 59.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Heh. Sarge, you heard him. Ten bucks.",
+   "secs": 3.7,
+   "when": "c1=1",
+   "after": 0.05
+  },
+  {
+   "at": 59.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Oh, the new guy has jokes. I hate him already.",
+   "secs": 4.3,
+   "when": "c1=2",
+   "after": 0.05
+  },
+  {
+   "at": 59.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "...Strong silent type. Great. Another Walker.",
+   "secs": 4.2,
+   "when": "c1=3",
+   "after": 1.6
+  },
+  {
+   "at": 64.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Hale. Your gloves. Tuck them under the cuff.",
+   "secs": 4.2
+  },
+  {
+   "at": 68.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Snow gets in, you lose fingers. Then you are no use to me.",
+   "secs": 5.0
+  },
+  {
+   "at": 73.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "He gave me his old ones. They're too big. I look like a lobster.",
+   "secs": 5.4
+  },
+  {
+   "at": 78.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "A warm lobster.",
+   "secs": 2.4
+  },
+  {
+   "at": 81.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Sam... did they tell you what it does?",
+   "secs": 3.8
+  },
+  {
+   "at": 82.5,
+   "do": "choice",
+   "id": "c2",
+   "a": "Enough to be scared.",
+   "b": "It cries. Like Reed at weddings.",
+   "c": "Say nothing.",
+   "answerAt": 85.0
+  },
+  {
+   "at": 85.0,
+   "do": "sub",
+   "who": "FOUR",
+   "text": "Enough to be scared.",
+   "secs": 2.6,
+   "when": "c2=1"
+  },
+  {
+   "at": 85.0,
+   "do": "sub",
+   "who": "FOUR",
+   "text": "It cries. Like Reed at weddings.",
+   "secs": 3.4,
+   "when": "c2=2"
+  },
+  {
+   "at": 85.0,
+   "do": "sub",
+   "who": "",
+   "text": "[you shake your head.]",
+   "secs": 2.8,
+   "when": "c2=3"
+  },
+  {
+   "at": 89.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Okay. Good. I mean, not good. Same.",
+   "secs": 3.6,
+   "when": "c2=1"
+  },
+  {
+   "at": 89.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Okay. Okay, that actually helps.",
+   "secs": 3.4,
+   "when": "c2=2"
+  },
+  {
+   "at": 89.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "...Right. Me neither.",
+   "secs": 2.7,
+   "when": "c2=3"
+  },
+  {
+   "at": 93.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "For the record, I cry at all weddings. It's a sign of a rich inner life.",
+   "secs": 5.9
+  },
+  {
+   "at": 99.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Hale. Why did you sign up?",
+   "secs": 3.0
+  },
+  {
+   "at": 100.5,
+   "do": "choice",
+   "id": "c3",
+   "a": "Somebody has to.",
+   "b": "Honestly? The pay.",
+   "c": "Say nothing.",
+   "answerAt": 103.0
+  },
+  {
+   "at": 103.0,
+   "do": "sub",
+   "who": "FOUR",
+   "text": "Somebody has to.",
+   "secs": 2.4,
+   "when": "c3=1"
+  },
+  {
+   "at": 103.0,
+   "do": "sub",
+   "who": "FOUR",
+   "text": "Honestly? The pay.",
+   "secs": 2.5,
+   "when": "c3=2"
+  },
+  {
+   "at": 103.0,
+   "do": "sub",
+   "who": "",
+   "text": "[you say nothing.]",
+   "secs": 2.5,
+   "when": "c3=3"
+  },
+  {
+   "at": 107.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Hm. That is what I said, once.",
+   "secs": 3.3,
+   "when": "c3=1"
+  },
+  {
+   "at": 107.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Good. Honest men live longer.",
+   "secs": 3.2,
+   "when": "c3=2"
+  },
+  {
+   "at": 107.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Also a good answer.",
+   "secs": 2.6,
+   "when": "c3=3"
+  },
+  {
+   "at": 111.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Sarge, what's in the photo you keep touching?",
+   "secs": 4.2
+  },
+  {
+   "at": 115.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "My pocket.",
+   "secs": 2.4
+  },
+  {
+   "at": 117.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "It's his daughter. He never opens it. I've tried.",
+   "secs": 4.5
+  },
+  {
+   "at": 121.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "You try everything, Reed. That is your problem.",
+   "secs": 4.3
+  },
+  {
+   "at": 125.0,
+   "do": "sub",
+   "who": "PILOT",
+   "text": "Captain! Forty knots on the ridge! I can't put her down up there!",
+   "secs": 5.5
+  },
+  {
+   "at": 130.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Options.",
+   "secs": 2.4
+  },
+  {
+   "at": 132.0,
+   "do": "sub",
+   "who": "PILOT",
+   "text": "The valley. Four kilometres short. You walk up the gully.",
+   "secs": 5.0
+  },
+  {
+   "at": 137.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Do it. Reed, finish your coffee. We're walking.",
+   "secs": 4.3
+  },
+  {
+   "at": 141.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Four kilometres. In this. For a camera.",
+   "secs": 3.8
+  },
+  {
+   "at": 145.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Eyes up. Two minutes.",
+   "secs": 2.7
+  }
+ ],
+ "s2": [
+  {
+   "at": 1.0,
+   "do": "sub",
+   "who": "",
+   "text": "[the ramp drops. white. nothing but white.]",
+   "secs": 4.1
+  },
+  {
+   "at": 3.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Go! Off the ramp! Stay low!",
+   "secs": 3.1
+  },
+  {
+   "at": 7.0,
+   "do": "sub",
+   "who": "PILOT",
+   "text": "Back at first light! Keep your beacons on!",
+   "secs": 4.0
+  },
+  {
+   "at": 11.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "I can't see anything. I can't see—",
+   "secs": 3.5
+  },
+  {
+   "at": 14.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Whitlock. My back. You follow my back.",
+   "secs": 3.8
+  },
+  {
+   "at": 18.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "My coffee! I left my— no. I have it. I have it.",
+   "secs": 4.3
+  },
+  {
+   "at": 22.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Head count!",
+   "secs": 2.4
+  },
+  {
+   "at": 24.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Two.",
+   "secs": 2.4
+  },
+  {
+   "at": 25.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Three!",
+   "secs": 2.4
+  },
+  {
+   "at": 26.0,
+   "do": "sub",
+   "who": "FOUR",
+   "text": "Four.",
+   "secs": 2.4
+  },
+  {
+   "at": 27.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Five. Five!",
+   "secs": 2.4
+  },
+  {
+   "at": 29.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Gully's north-east. Move.",
+   "secs": 3.0
+  }
+ ],
+ "s3": [
+  {
+   "at": 2.0,
+   "do": "subR",
+   "who": "OFFICER",
+   "text": "Zulu Nine Alpha, Control. Confirm your position.",
+   "secs": 4.4
+  },
+  {
+   "at": 6.0,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "Control, Nine Alpha Actual. Valley floor, four kilometres out. Climbing.",
+   "secs": 5.9
+  },
+  {
+   "at": 12.0,
+   "do": "subR",
+   "who": "OFFICER",
+   "text": "Copy, Actual. Light is short. Proceed.",
+   "secs": 3.8
+  },
+  {
+   "at": 16.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Okay. New speech idea. I open with a joke about Steve's car.",
+   "secs": 5.2
+  },
+  {
+   "at": 21.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "What's wrong with his car?",
+   "secs": 3.0
+  },
+  {
+   "at": 23.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "He named it. He named his car, Whitlock.",
+   "secs": 3.9
+  },
+  {
+   "at": 27.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "I named my tractor.",
+   "secs": 2.6
+  },
+  {
+   "at": 29.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "That's farming. That's different.",
+   "secs": 3.5
+  },
+  {
+   "at": 33.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Dolores. She never let me down.",
+   "secs": 3.3
+  },
+  {
+   "at": 37.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Hale. You breathe like a train. Slow. In through the nose.",
+   "secs": 5.0
+  },
+  {
+   "at": 42.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Hale, hold this. My hands are dying.",
+   "secs": 3.6
+  },
+  {
+   "at": 43.0,
+   "do": "use",
+   "id": "thermos",
+   "who": "TOMMO"
+  },
+  {
+   "at": 45.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "That's my grandmother's thermos. If it dies, you die.",
+   "secs": 4.7
+  },
+  {
+   "at": 49.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "She's ninety-one. Still makes better coffee than the Foundation.",
+   "secs": 5.4
+  },
+  {
+   "at": 54.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Sam? My strap's caught on the pack. I can't reach it.",
+   "secs": 4.7
+  },
+  {
+   "at": 55.0,
+   "do": "use",
+   "id": "strap",
+   "who": "DANA"
+  },
+  {
+   "at": 58.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Thanks. I didn't want to ask Walker. He'd make it a lesson.",
+   "secs": 5.1
+  },
+  {
+   "at": 62.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "I heard that.",
+   "secs": 2.4
+  },
+  {
+   "at": 64.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "See?",
+   "secs": 2.4
+  },
+  {
+   "at": 67.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Walker. How long since you did a cold one like this?",
+   "secs": 4.7
+  },
+  {
+   "at": 71.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Nine years. Different mountain. Same snow.",
+   "secs": 4.0
+  },
+  {
+   "at": 75.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Same Captain, too.",
+   "secs": 2.5
+  },
+  {
+   "at": 78.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Older Captain.",
+   "secs": 2.4
+  },
+  {
+   "at": 80.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Sarge, how far now? Five bucks on \"not far\".",
+   "secs": 4.2
+  },
+  {
+   "at": 84.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "You lose.",
+   "secs": 2.4
+  },
+  {
+   "at": 86.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "I'm counting steps. Is that weird? Two hundred and twelve. Thirteen.",
+   "secs": 5.7
+  },
+  {
+   "at": 92.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "It's weird.",
+   "secs": 2.4
+  },
+  {
+   "at": 94.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "It helps.",
+   "secs": 2.4
+  },
+  {
+   "at": 96.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "It is not weird. I count too. Different things.",
+   "secs": 4.3
+  },
+  {
+   "at": 101.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "What do you count?",
+   "secs": 2.5
+  },
+  {
+   "at": 103.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Birthdays.",
+   "secs": 2.4
+  },
+  {
+   "at": 107.0,
+   "do": "sub",
+   "who": "",
+   "text": "[nobody says anything for a moment.]",
+   "secs": 3.6
+  },
+  {
+   "at": 110.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "...Okay. That's a mood. Hale, say something. Anything.",
+   "secs": 4.8
+  },
+  {
+   "at": 111.5,
+   "do": "choice",
+   "id": "c4",
+   "a": "I grew up by the sea.",
+   "b": "I can juggle.",
+   "c": "Say nothing.",
+   "answerAt": 113.0
+  },
+  {
+   "at": 113.0,
+   "do": "sub",
+   "who": "FOUR",
+   "text": "I grew up by the sea. Never seen this much snow.",
+   "secs": 4.4,
+   "when": "c4=1"
+  },
+  {
+   "at": 113.0,
+   "do": "sub",
+   "who": "FOUR",
+   "text": "I can juggle.",
+   "secs": 2.4,
+   "when": "c4=2"
+  },
+  {
+   "at": 113.0,
+   "do": "sub",
+   "who": "",
+   "text": "[you keep walking.]",
+   "secs": 2.6,
+   "when": "c4=3"
+  },
+  {
+   "at": 117.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "A beach guy. Of course he's a beach guy.",
+   "secs": 3.9,
+   "when": "c4=1"
+  },
+  {
+   "at": 117.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Juggle what? Hale. Juggle what?",
+   "secs": 3.3,
+   "when": "c4=2"
+  },
+  {
+   "at": 117.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Great talk, everyone. Love the energy.",
+   "secs": 3.8,
+   "when": "c4=3"
+  },
+  {
+   "at": 119.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Something up on the shelf. Colours.",
+   "secs": 3.6
+  },
+  {
+   "at": 122.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "That's a tent.",
+   "secs": 2.4
+  },
+  {
+   "at": 125.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Nobody camps up here. Nobody normal.",
+   "secs": 3.6
+  },
+  {
+   "at": 129.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Slow. Eyes open. Nobody touches anything.",
+   "secs": 4.0
+  }
+ ],
+ "s4": [
+  {
+   "at": 2.0,
+   "do": "sub",
+   "who": "",
+   "text": "[a torn tent. a snapped tripod. a single boot, still laced.]",
+   "secs": 5.2
+  },
+  {
+   "at": 5.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Oh no. Oh, no, no.",
+   "secs": 2.5
+  },
+  {
+   "at": 8.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Whitlock. Look at me. Not the tent. Me.",
+   "secs": 3.8
+  },
+  {
+   "at": 12.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Tripod's here. Camera's not.",
+   "secs": 3.1
+  },
+  {
+   "at": 15.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Spread out. Don't touch anything you don't have to.",
+   "secs": 4.6
+  },
+  {
+   "at": 19.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Two sleeping bags. Somebody left in a hurry.",
+   "secs": 4.2
+  },
+  {
+   "at": 23.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Somebody left without his boot.",
+   "secs": 3.3
+  },
+  {
+   "at": 26.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Breathe with me. In. Hold. Out.",
+   "secs": 3.3
+  },
+  {
+   "at": 31.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "I'm okay. I'm okay. I'm— I'm not okay.",
+   "secs": 3.8
+  },
+  {
+   "at": 35.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Nobody is okay. We do the job anyway.",
+   "secs": 3.7
+  },
+  {
+   "at": 39.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Footprints. Big ones going up. Small ones running down.",
+   "secs": 4.8
+  },
+  {
+   "at": 43.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "So he dropped the camera somewhere up there.",
+   "secs": 4.2
+  },
+  {
+   "at": 46.0,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "Control, Nine Alpha Actual. We found the camp. Requesting abort.",
+   "secs": 5.4
+  },
+  {
+   "at": 51.0,
+   "do": "subR",
+   "who": "OFFICER",
+   "text": "Negative, Actual. The camera is priority one.",
+   "secs": 4.2
+  },
+  {
+   "at": 55.0,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "I have a frightened squad and an hour of light.",
+   "secs": 4.3
+  },
+  {
+   "at": 59.0,
+   "do": "subR",
+   "who": "OFFICER",
+   "text": "And somewhere above you, a camera with four photographs on it.",
+   "secs": 5.3
+  },
+  {
+   "at": 64.0,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "...Understood.",
+   "secs": 2.4
+  },
+  {
+   "at": 66.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "That's it? \"Understood\"?",
+   "secs": 2.9
+  },
+  {
+   "at": 69.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "That's it, Reed.",
+   "secs": 2.4
+  },
+  {
+   "at": 71.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Captain. If we find the camera and it's... on?",
+   "secs": 4.3
+  },
+  {
+   "at": 75.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Then you look at your boots and you bag it blind.",
+   "secs": 4.5
+  },
+  {
+   "at": 80.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Hale. Fix your face. Whitlock watches your face to see if she should panic.",
+   "secs": 6.0
+  },
+  {
+   "at": 85.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Up we go. Somebody hold my thermos. Oh, wait. Hale's got it.",
+   "secs": 5.2
+  },
+  {
+   "at": 89.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Move out.",
+   "secs": 2.4
+  }
+ ],
+ "s5": [
+  {
+   "at": 3.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Why did you vouch for him, Sarge? He's never done a recovery.",
+   "secs": 5.2
+  },
+  {
+   "at": 8.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "In training they asked a question nobody could answer.",
+   "secs": 4.8
+  },
+  {
+   "at": 13.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Twelve men guessed. He said \"I don't know\". Men who say that come home.",
+   "secs": 5.8
+  },
+  {
+   "at": 20.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "I never say \"I don't know\".",
+   "secs": 3.1
+  },
+  {
+   "at": 23.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Yes. I have noticed.",
+   "secs": 2.6
+  },
+  {
+   "at": 28.0,
+   "do": "subR",
+   "who": "OFFICER",
+   "text": "Nine Alpha, weather is clearing on the ridge. Forty minutes of light.",
+   "secs": 5.7
+  },
+  {
+   "at": 34.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Copy. Pick it up, people.",
+   "secs": 3.0
+  },
+  {
+   "at": 39.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "My dog's called Biscuit, by the way. Since nobody asked.",
+   "secs": 4.9
+  },
+  {
+   "at": 44.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Nobody asked.",
+   "secs": 2.4
+  },
+  {
+   "at": 47.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "She's a good dog. She'd hate this.",
+   "secs": 3.5
+  },
+  {
+   "at": 51.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Smart dog.",
+   "secs": 2.4
+  },
+  {
+   "at": 55.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Hale. When we get home, wedding. You're coming. You can juggle.",
+   "secs": 5.3
+  },
+  {
+   "at": 61.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "He doesn't know your sister.",
+   "secs": 3.1
+  },
+  {
+   "at": 64.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Nobody knows my sister. That's never stopped anyone.",
+   "secs": 4.7
+  },
+  {
+   "at": 69.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Quiet now. Sound carries up here.",
+   "secs": 3.5
+  },
+  {
+   "at": 74.0,
+   "do": "sub",
+   "who": "",
+   "text": "[only boots on snow, and the wind dropping.]",
+   "secs": 4.2
+  },
+  {
+   "at": 74.5,
+   "do": "gate",
+   "id": "ridge"
+  },
+  {
+   "at": 79.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Ridge. Down on your bellies at the edge.",
+   "secs": 3.9
+  },
+  {
+   "at": 84.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "There's the hut.",
+   "secs": 2.4
+  },
+  {
+   "at": 90.0,
+   "do": "sub",
+   "who": "",
+   "text": "[the ridge. the storm has passed. the light is going.]",
+   "secs": 4.8
+  },
+  {
+   "at": 90.5,
+   "do": "rifle"
+  },
+  {
+   "at": 92.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Hale. Here. Safety is off, so point it at the mountain, not at me.",
+   "secs": 5.5
+  },
+  {
+   "at": 97.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Three targets down there. Hit them. Show me.",
+   "secs": 4.2
+  },
+  {
+   "at": 97.5,
+   "do": "targets"
+  },
+  {
+   "at": 102.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Five bucks says he misses the first one.",
+   "secs": 3.9
+  },
+  {
+   "at": 105.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "You've lost every bet today.",
+   "secs": 3.1
+  },
+  {
+   "at": 108.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "I'm due.",
+   "secs": 2.4
+  },
+  {
+   "at": 112.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Good. That is the easy part.",
+   "secs": 3.1
+  },
+  {
+   "at": 116.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Listen up. Reed, Whitlock, with me. We take the hood down to the hut.",
+   "secs": 5.7
+  },
+  {
+   "at": 122.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Walker, Hale: you hold this ridge and watch us through the glass.",
+   "secs": 5.5
+  },
+  {
+   "at": 127.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "The rule. If it turns, you look at your boots. Nobody looks at its face.",
+   "secs": 5.9
+  },
+  {
+   "at": 133.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Not to check. Not for a second. Boots.",
+   "secs": 3.8
+  },
+  {
+   "at": 138.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Boots. Okay. Boots.",
+   "secs": 2.6
+  },
+  {
+   "at": 141.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Can I look at Whitlock's boots? They're very interesting boots.",
+   "secs": 5.3
+  },
+  {
+   "at": 145.0,
+   "do": "sub",
+   "who": "DANA",
+   "text": "Shut up, Tommo.",
+   "secs": 2.4
+  },
+  {
+   "at": 147.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Reed.",
+   "secs": 2.4
+  },
+  {
+   "at": 149.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "Yeah, Sarge?",
+   "secs": 2.4
+  },
+  {
+   "at": 151.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Come back. You still owe me money.",
+   "secs": 3.5
+  },
+  {
+   "at": 155.0,
+   "do": "sub",
+   "who": "TOMMO",
+   "text": "That's the nicest thing you've ever said to me.",
+   "secs": 4.3
+  },
+  {
+   "at": 159.0,
+   "do": "sub",
+   "who": "CAPTAIN",
+   "text": "Team B, on me. Quiet from here.",
+   "secs": 3.3
+  }
+ ],
+ "s6": [
+  {
+   "at": 2.0,
+   "do": "sub",
+   "who": "",
+   "text": "[night vision. the hollow, green. the hut. something pale beside it.]",
+   "secs": 5.7
+  },
+  {
+   "at": 5.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "There. By the wall. Never look higher than its shoulders.",
+   "secs": 5.0
+  },
+  {
+   "at": 10.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Steady. Breathe.",
+   "secs": 2.4
+  },
+  {
+   "at": 13.0,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "\"Dear Maria and Steve. When I first met Steve...\"",
+   "secs": 4.5
+  },
+  {
+   "at": 18.0,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "Reed.",
+   "secs": 2.4
+  },
+  {
+   "at": 20.0,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "Practising. Quietly.",
+   "secs": 2.6
+  },
+  {
+   "at": 24.0,
+   "do": "subR",
+   "who": "DANA",
+   "text": "Thirty metres. Twenty-nine. Twenty-eight.",
+   "secs": 4.0
+  },
+  {
+   "at": 29.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Hale. If I ever say \"run\", you do not think. You run.",
+   "secs": 4.7
+  },
+  {
+   "at": 30.5,
+   "do": "choice",
+   "id": "c5",
+   "a": "And you?",
+   "b": "Understood.",
+   "c": "Nod.",
+   "answerAt": 34.0
+  },
+  {
+   "at": 34.0,
+   "do": "sub",
+   "who": "FOUR",
+   "text": "And you?",
+   "secs": 2.4,
+   "when": "c5=1"
+  },
+  {
+   "at": 34.0,
+   "do": "sub",
+   "who": "FOUR",
+   "text": "Understood.",
+   "secs": 2.4,
+   "when": "c5=2"
+  },
+  {
+   "at": 34.0,
+   "do": "sub",
+   "who": "",
+   "text": "[you nod.]",
+   "secs": 2.4,
+   "when": "c5=3"
+  },
+  {
+   "at": 38.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "I am old. Old men walk.",
+   "secs": 2.8,
+   "when": "c5=1"
+  },
+  {
+   "at": 38.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Good.",
+   "secs": 2.4,
+   "when": "c5=2"
+  },
+  {
+   "at": 38.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Good.",
+   "secs": 2.4,
+   "when": "c5=3"
+  },
+  {
+   "at": 42.0,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "Closing in. If I stop talking, nobody looks.",
+   "secs": 4.2
+  },
+  {
+   "at": 47.0,
+   "do": "sub",
+   "who": "",
+   "text": "[it is crying. a thin, broken sound.]",
+   "secs": 3.7
+  },
+  {
+   "at": 50.0,
+   "do": "subR",
+   "who": "DANA",
+   "text": "It sounds like a person.",
+   "secs": 2.9
+  },
+  {
+   "at": 54.0,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "Captain. Something in the snow. Black. Plastic.",
+   "secs": 4.3
+  },
+  {
+   "at": 58.0,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "It's a camera. It's the camera.",
+   "secs": 3.3
+  },
+  {
+   "at": 62.0,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "Bag it. Do not turn it on.",
+   "secs": 3.0
+  },
+  {
+   "at": 66.0,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "Battery's still at thirty percent. Huh.",
+   "secs": 3.8
+  },
+  {
+   "at": 70.0,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "Reed. Bag it.",
+   "secs": 2.4
+  },
+  {
+   "at": 73.0,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "Yeah. Yeah, bagging it.",
+   "secs": 2.8
+  }
+ ],
+ "s7": [
+  {
+   "at": 1.0,
+   "do": "sub",
+   "who": "",
+   "text": "[a tiny blue glow, down in the hollow.]",
+   "secs": 3.8
+  },
+  {
+   "at": 3.0,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "I just want to know if I won.",
+   "secs": 3.2
+  },
+  {
+   "at": 6.0,
+   "do": "sub",
+   "who": "",
+   "text": "[the crying stops.]",
+   "secs": 2.6
+  },
+  {
+   "at": 9.0,
+   "do": "sub",
+   "who": "",
+   "text": "[the wind stops.]",
+   "secs": 2.5
+  },
+  {
+   "at": 12.0,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "Reed. What did you do.",
+   "secs": 2.8
+  }
+ ],
+ "s8": [
+  {
+   "at": 1.0,
+   "do": "sub",
+   "who": "",
+   "text": "[a scream that does not stop.]",
+   "secs": 3.3
+  },
+  {
+   "at": 4.0,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "Contact! Weapons free! Eyes down! Eyes DOWN!",
+   "secs": 4.2
+  },
+  {
+   "at": 8.0,
+   "do": "subR",
+   "who": "DANA",
+   "text": "It's coming— it's coming at me—",
+   "secs": 3.3
+  },
+  {
+   "at": 11.0,
+   "do": "sub",
+   "who": "",
+   "text": "[gunfire. it does nothing.]",
+   "secs": 3.1
+  },
+  {
+   "at": 14.0,
+   "do": "subR",
+   "who": "DANA",
+   "text": "Oh no. Oh no, no—",
+   "secs": 2.5
+  },
+  {
+   "at": 17.0,
+   "do": "sub",
+   "who": "",
+   "text": "[Dana's channel goes dead.]",
+   "secs": 3.1
+  },
+  {
+   "at": 20.0,
+   "do": "subR",
+   "who": "CAPTAIN",
+   "text": "Reed, run! Get away from—",
+   "secs": 3.0
+  },
+  {
+   "at": 23.0,
+   "do": "sub",
+   "who": "",
+   "text": "[the Captain is thrown into the rocks. his channel goes quiet.]",
+   "secs": 5.3
+  },
+  {
+   "at": 26.0,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "Four! Sarge! Help me! I'm coming up! I'm coming to you!",
+   "secs": 4.8
+  },
+  {
+   "at": 31.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "No. No, Reed, not this way—",
+   "secs": 3.1
+  },
+  {
+   "at": 35.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Hale. It is following him. To us.",
+   "secs": 3.5
+  },
+  {
+   "at": 38.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Run.",
+   "secs": 2.4
+  }
+ ]
+}

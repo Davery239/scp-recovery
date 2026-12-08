@@ -1,0 +1,16 @@
+SCP: RECOVERY (Minecraft mod)
+Copyright (c) 2026 DaVeR
+
+This work, its code, story, images and sounds, is licensed under the
+Creative Commons Attribution-ShareAlike 3.0 Unported licence (CC BY-SA 3.0):
+https://creativecommons.org/licenses/by-sa/3.0/
+
+It is based on the SCP Foundation (https://scp-wiki.wikidot.com), which is
+licensed CC BY-SA 3.0, so this work is shared under the same licence.
+
+Parts made by others, under their own licences:
+- SCP-096 by Dr Dark; SCP-999 by ProfSnider; the SCP Wiki and its authors (CC BY-SA 3.0).
+- Oswald font by The Oswald Project Authors (SIL Open Font License 1.1),
+  see src/main/resources/assets/scp_recovery/font/oswald_ofl.txt.
+- Voices generated with Kokoro-82M by hexgrad (Apache License 2.0) and
+  Qwen3-TTS by the Qwen team, Alibaba Cloud (Apache License 2.0).

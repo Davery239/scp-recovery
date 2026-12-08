@@ -1,0 +1,99 @@
+plugins {
+	id 'fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	maven {
+		name = 'GeckoLib'
+		url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+		content {
+			includeGroup("software.bernie.geckolib")
+			includeGroup("com.eliotlash.mclib")
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	modImplementation "software.bernie.geckolib:geckolib-fabric-${project.minecraft_version}:${project.geckolib_version}"
+	implementation "com.eliotlash.mclib:mclib:20"
+}
+
+// Developer check with no window: `gradlew runSelftest` starts a hidden server where a fake player runs the mission scenes,
+// logs "[selftest] finished without crashing" and shuts itself down (about 8 minutes).
+loom {
+	runs {
+		selftest {
+			server()
+			name "Self test (headless)"
+			vmArg "-Dscp.selftest=1"
+			runDir "run"
+		}
+		// the whole mission with a fake player, flyover to flowchart (about 15 minutes)
+		selftestFull {
+			server()
+			name "Self test: whole mission"
+			vmArg "-Dscp.selftest=full"
+			runDir "run"
+		}
+		// running past the hikers' camp must still start the camp scene (about 5 minutes)
+		selftestAhead {
+			server()
+			name "Self test: run past the camp"
+			vmArg "-Dscp.selftest=ahead"
+			runDir "run"
+		}
+		// the game itself without a launcher or an account, for the hands-off test tour: gradlew runTour --offline -x downloadAssets
+		// (it uses the game assets the Modrinth app has already downloaded, and its own folder, run-client)
+		tour {
+			client()
+			name "Test tour (no launcher)"
+			runDir "run-client"
+			programArgs "--assetIndex", "5", "--assetsDir", "${System.getenv('APPDATA')}/ModrinthApp/meta/assets", "--width", "1920", "--height", "1009"
+		}
+		// quick check of the old-world detection only (about a minute)
+		selftestTerrain {
+			server()
+			name "Self test: terrain check"
+			vmArg "-Dscp.selftest=terrain"
+			runDir "run"
+		}
+	}
+}
+
+processResources {
+	inputs.property "version", project.version
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 17
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_17
+	targetCompatibility = JavaVersion.VERSION_17
+}
+
+// After every build, copy the mod into the Modrinth "SCP Dev 1.20.1" profile.
+tasks.register('installToModrinth', Copy) {
+	from(tasks.named('remapJar').flatMap { it.archiveFile })
+	into("${System.getenv('APPDATA')}/ModrinthApp/profiles/SCP Dev 1.20.1/mods")
+}
+tasks.named('build') { finalizedBy 'installToModrinth' }
