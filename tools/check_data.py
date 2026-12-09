@@ -6,11 +6,11 @@ SPEAKERS = {"", "CAPTAIN", "WALKER", "TOMMO", "DANA", "FOUR", "OFFICER", "PILOT"
 
 def check(d):
     fails = []
-    for s in ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]:
+    for s in ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"]:
         if s not in d:
             fails.append(f"scene_missing {s}")
     choices, subs = {}, 0
-    for scene in ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]:
+    for scene in ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"]:
         lines = d.get(scene, [])
         times = [l["at"] for l in lines]
         if times != sorted(times):
@@ -24,7 +24,7 @@ def check(d):
                 if not all(l.get(x) for x in "abc") or l.get("answerAt", -1) < l["at"]:
                     fails.append(f"choice_bad {l['id']}")
             if k in ("sub", "subR"):
-                subs += scene not in ("s0", "s6", "s7", "s8")
+                subs += scene not in ("s0", "s6", "s7", "s8", "s9", "s10")
                 if l["who"] not in SPEAKERS:
                     fails.append(f"speaker {scene}: {l['who']}")
                 if len(l["text"]) > 90 or not l["text"] or "<" in l["text"] or "(A)" in l["text"]:
@@ -37,14 +37,14 @@ def check(d):
     if subs < 120:
         fails.append(f"too_few_lines: {subs}")
     acts = lambda s: [(l["do"], l.get("id", "")) for l in d.get(s, [])]
-    for need, scene in [(("use", "thermos"), "s3"), (("use", "strap"), "s3"), (("gate", "ridge"), "s5"), (("rifle", ""), "s5"), (("targets", ""), "s5")]:
+    for need, scene in [(("use", "thermos"), "s3"), (("use", "strap"), "s3"), (("gate", "ridge"), "s5"), (("rifle", ""), "s5"), (("targets", ""), "s5"), (("gate", "rocks"), "s9"), (("use", "camera"), "s9")]:
         if need not in acts(scene):
             fails.append(f"marker_missing {scene}: {need}")
     if len(choices) != 5 or choices.get("c5") != "s6":
         fails.append(f"choices: expected 4 before S6 and the overwatch answer c5, found {len(choices)}")
     if "s7a" in d:
         fails.append("old_scene s7a is still in the data")
-    for scene, least in (("s6", 15), ("s7", 4), ("s8", 12)):
+    for scene, least in (("s6", 15), ("s7", 4), ("s8", 12), ("s9", 25), ("s10", 5)):
         if sum(l["do"] in ("sub", "subR") for l in d.get(scene, [])) < least:
             fails.append(f"too_few_lines {scene}")
     return fails, subs, len(choices)

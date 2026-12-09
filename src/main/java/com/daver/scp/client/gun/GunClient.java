@@ -53,7 +53,7 @@ public final class GunClient {
 	private static boolean aimWanted = false, wasHolding = false;
 	private static long reloadStart = -1, lastFire = 0, lastFrame = -1;
 	private static int ammoBeforeReload = 0;
-	private static float recoil = 0, recoilRoll = 0, drawT = 1, sprintT = 0, strafeT = 0;
+	private static float recoil = 0, recoilRoll = 0, drawT = 1, sprintT = 0, strafeT = 0, hugT = 0;
 	private static float lagYaw, lagPitch; private static boolean lagInit = false;
 	private static final Random rnd = new Random();
 	private static KeyBinding reloadKey;
@@ -206,6 +206,11 @@ public final class GunClient {
 		float x = MathHelper.lerp(e, HIP[0], ADS[0]), y = MathHelper.lerp(e, HIP[1], ADS[1]), z = MathHelper.lerp(e, HIP[2], ADS[2]);
 		float rx = MathHelper.lerp(e, 0.8f, 0f), ry = MathHelper.lerp(e, 2.2f, 0f), rz = 0;
 		x += (-1.2f) * sprintT; y += (-1.6f) * sprintT; z += 1.2f * sprintT; rx += -18 * sprintT; ry += 34 * sprintT; rz += 12 * sprintT;
+		// hiding: the rifle is pulled in against the chest and down out of the picture, so eyes down shows the snow
+		hugT += ((com.daver.scp.client.MissionClient.hiding() ? 1 : 0) - hugT) * kSlow;
+		if (hugT > 0.97f) return true;
+		float hg = ease(hugT);
+		x += -3f * hg; y += -15f * hg; z += 2f * hg; rx += -35 * hg; rz += 30 * hg;
 		float d = 1 - ease(drawT);
 		y += -11 * d; rx += -42 * d; rz += 18 * d;
 		// movement and sway, much calmer while aiming

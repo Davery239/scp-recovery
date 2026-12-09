@@ -113,10 +113,76 @@
   ],
   "category": "master"
  },
+ "cry_loop": {
+  "category": "hostile",
+  "sounds": [
+   {
+    "name": "scp_recovery:cry_loop",
+    "stream": true
+   }
+  ]
+ },
+ "rage_loop": {
+  "category": "hostile",
+  "sounds": [
+   {
+    "name": "scp_recovery:rage_loop",
+    "stream": true
+   }
+  ]
+ },
+ "charge_run": {
+  "category": "hostile",
+  "sounds": [
+   "scp_recovery:charge_run"
+  ]
+ },
+ "rage_to_docile": {
+  "category": "hostile",
+  "sounds": [
+   "scp_recovery:rage_to_docile"
+  ]
+ },
+ "rage_chase": {
+  "category": "master",
+  "sounds": [
+   {
+    "name": "scp_recovery:rage_chase",
+    "stream": true
+   }
+  ]
+ },
+ "target_drums": {
+  "category": "master",
+  "sounds": [
+   {
+    "name": "scp_recovery:target_drums",
+    "stream": true
+   }
+  ]
+ },
+ "thermos_clank": {
+  "category": "master",
+  "sounds": [
+   "scp_recovery:thermos_clank"
+  ]
+ },
+ "voice/026fdebedb22": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/026fdebedb22"
+  ]
+ },
  "voice/10d67db9e797": {
   "category": "voice",
   "sounds": [
    "scp_recovery:voice/10d67db9e797"
+  ]
+ },
+ "voice/12ffc26d94e9": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/12ffc26d94e9"
   ]
  },
  "voice/13b3cc9c3d10": {
@@ -125,10 +191,28 @@
    "scp_recovery:voice/13b3cc9c3d10"
   ]
  },
+ "voice/16a986b67b51": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/16a986b67b51"
+  ]
+ },
+ "voice/197b1cc7ba4c": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/197b1cc7ba4c"
+  ]
+ },
  "voice/1f027adae004": {
   "category": "voice",
   "sounds": [
    "scp_recovery:voice/1f027adae004"
+  ]
+ },
+ "voice/2262c77725bb": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/2262c77725bb"
   ]
  },
  "voice/236f9b172b73": {
@@ -149,10 +233,34 @@
    "scp_recovery:voice/2aeeaeac9acf"
   ]
  },
+ "voice/2d7d69cc1ed4": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/2d7d69cc1ed4"
+  ]
+ },
+ "voice/2f64319c4da6": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/2f64319c4da6"
+  ]
+ },
+ "voice/35ce9a296767": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/35ce9a296767"
+  ]
+ },
  "voice/36ca4de55998": {
   "category": "voice",
   "sounds": [
    "scp_recovery:voice/36ca4de55998"
+  ]
+ },
+ "voice/3b25908e15bc": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/3b25908e15bc"
   ]
  },
  "voice/3f43a97cfd72": {
@@ -167,10 +275,22 @@
    "scp_recovery:voice/40845ba2926b"
   ]
  },
+ "voice/4192e6d74383": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/4192e6d74383"
+  ]
+ },
  "voice/463541f62773": {
   "category": "voice",
   "sounds": [
    "scp_recovery:voice/463541f62773"
+  ]
+ },
+ "voice/4649fc54ec44": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/4649fc54ec44"
   ]
  },
  "voice/483765c38824": {
@@ -191,6 +311,12 @@
    "scp_recovery:voice/4ec820aa1701"
   ]
  },
+ "voice/4fd78779c051": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/4fd78779c051"
+  ]
+ },
  "voice/502b8e1eedcf": {
   "category": "voice",
   "sounds": [
@@ -201,6 +327,12 @@
   "category": "voice",
   "sounds": [
    "scp_recovery:voice/5fabccc8a7a1"
+  ]
+ },
+ "voice/5ffee7836529": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/5ffee7836529"
   ]
  },
  "voice/62c36b2bee4c": {
@@ -221,10 +353,22 @@
    "scp_recovery:voice/67f1e48e9c0d"
   ]
  },
+ "voice/68c2c2a2f7b9": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/68c2c2a2f7b9"
+  ]
+ },
  "voice/690667b01a46": {
   "category": "voice",
   "sounds": [
    "scp_recovery:voice/690667b01a46"
+  ]
+ },
+ "voice/6a04802b2b7e": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/6a04802b2b7e"
   ]
  },
  "voice/6be36955ac7f": {
@@ -239,10 +383,28 @@
    "scp_recovery:voice/70da6ad8fedb"
   ]
  },
+ "voice/74dd73f42cf0": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/74dd73f42cf0"
+  ]
+ },
+ "voice/791c9d6bc621": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/791c9d6bc621"
+  ]
+ },
  "voice/7ca8c71a2320": {
   "category": "voice",
   "sounds": [
    "scp_recovery:voice/7ca8c71a2320"
+  ]
+ },
+ "voice/81a91b844e5a": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/81a91b844e5a"
   ]
  },
  "voice/8678ed9a3aaf": {
@@ -257,10 +419,34 @@
    "scp_recovery:voice/8773d7a6f1cd"
   ]
  },
+ "voice/87c3fef5bd1e": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/87c3fef5bd1e"
+  ]
+ },
+ "voice/88e6dbcb848d": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/88e6dbcb848d"
+  ]
+ },
+ "voice/8d07faefde6e": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/8d07faefde6e"
+  ]
+ },
  "voice/8dcfbb2ad26f": {
   "category": "voice",
   "sounds": [
    "scp_recovery:voice/8dcfbb2ad26f"
+  ]
+ },
+ "voice/92fae0be582b": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/92fae0be582b"
   ]
  },
  "voice/95bb3d188cab": {
@@ -281,6 +467,12 @@
    "scp_recovery:voice/9bfa6aaf1379"
   ]
  },
+ "voice/a0a3cff79868": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/a0a3cff79868"
+  ]
+ },
  "voice/a283b8194bfb": {
   "category": "voice",
   "sounds": [
@@ -293,10 +485,34 @@
    "scp_recovery:voice/a5e08e5f4994"
   ]
  },
+ "voice/a8a81641192f": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/a8a81641192f"
+  ]
+ },
+ "voice/a9ea52ca6371": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/a9ea52ca6371"
+  ]
+ },
+ "voice/aaec8475becc": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/aaec8475becc"
+  ]
+ },
  "voice/ac444151dad0": {
   "category": "voice",
   "sounds": [
    "scp_recovery:voice/ac444151dad0"
+  ]
+ },
+ "voice/ada9bc0c4ccb": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/ada9bc0c4ccb"
   ]
  },
  "voice/ade7b8d2debd": {
@@ -323,6 +539,18 @@
    "scp_recovery:voice/b037c90c3206"
   ]
  },
+ "voice/b071d32ee99b": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/b071d32ee99b"
+  ]
+ },
+ "voice/ba1a7cacd79f": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/ba1a7cacd79f"
+  ]
+ },
  "voice/bb8b19f1df7a": {
   "category": "voice",
   "sounds": [
@@ -335,16 +563,40 @@
    "scp_recovery:voice/bdd8c3557ccd"
   ]
  },
+ "voice/bf33e7bcba31": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/bf33e7bcba31"
+  ]
+ },
  "voice/c1f7a2c5660b": {
   "category": "voice",
   "sounds": [
    "scp_recovery:voice/c1f7a2c5660b"
   ]
  },
+ "voice/c3713ebf9074": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/c3713ebf9074"
+  ]
+ },
  "voice/c5f0a0ee5c65": {
   "category": "voice",
   "sounds": [
    "scp_recovery:voice/c5f0a0ee5c65"
+  ]
+ },
+ "voice/c7600a2277a8": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/c7600a2277a8"
+  ]
+ },
+ "voice/c83439fc5466": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/c83439fc5466"
   ]
  },
  "voice/c8f1feea6580": {
@@ -365,10 +617,40 @@
    "scp_recovery:voice/cc463474aec7"
   ]
  },
+ "voice/cd378f08d22c": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/cd378f08d22c"
+  ]
+ },
+ "voice/cdd24f9ce290": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/cdd24f9ce290"
+  ]
+ },
+ "voice/d160415ec8eb": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/d160415ec8eb"
+  ]
+ },
+ "voice/db62d45a51c4": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/db62d45a51c4"
+  ]
+ },
  "voice/deaa5f18dd57": {
   "category": "voice",
   "sounds": [
    "scp_recovery:voice/deaa5f18dd57"
+  ]
+ },
+ "voice/e7309bbaa059": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/e7309bbaa059"
   ]
  },
  "voice/ecd300b87c31": {
@@ -389,6 +671,18 @@
    "scp_recovery:voice/f137c6014640"
   ]
  },
+ "voice/f16d8cebc43d": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/f16d8cebc43d"
+  ]
+ },
+ "voice/f3fe5f28e751": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/f3fe5f28e751"
+  ]
+ },
  "voice/f445dad11fd3": {
   "category": "voice",
   "sounds": [
@@ -399,6 +693,30 @@
   "category": "voice",
   "sounds": [
    "scp_recovery:voice/f6b166b9d43d"
+  ]
+ },
+ "voice/f7da446ca10e": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/f7da446ca10e"
+  ]
+ },
+ "voice/f84a959264cd": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/f84a959264cd"
+  ]
+ },
+ "voice/f95c14e8f7fe": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/f95c14e8f7fe"
+  ]
+ },
+ "voice/fa673a4da168": {
+  "category": "voice",
+  "sounds": [
+   "scp_recovery:voice/fa673a4da168"
   ]
  },
  "voice/fd04c447ee5f": {

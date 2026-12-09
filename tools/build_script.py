@@ -1,8 +1,9 @@
-"""Builds the playable lines of S0..S8 from mission-1-v2-script.md into missions/mission1.json.
+"""Builds the playable lines of S0..S10 from mission-1-v2-script.md into missions/mission1.json.
 
 Usage: python build_script.py            (from the mod folder; reads ../mission-1-v2-script.md)
 The markdown is the single source of truth: edit the script, run this, rebuild.
-Markers: {choice A | B | C} after the question; {use thermos|strap}; {rifle}; {targets}; {gate ridge}.
+Markers: {choice A | B | C} after the question; {use thermos|strap|camera}; {rifle}; {targets}; {gate ridge|rocks}.
+{near place} HALE (thought): text  -> Hale's thought shown once when the player first comes near that place ("_places").
 """
 import json, re, sys
 from pathlib import Path
@@ -10,10 +11,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT.parent / "mission-1-v2-script.md"
 OUT = ROOT / "src/main/resources/assets/scp_recovery/missions/mission1.json"
-SCENES = ["S0", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"]
+SCENES = ["S0", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10"]
 LINE = re.compile(r"^\[(\d+(?:\.\d+)?)\]\s+(.*)$")
 TAG = re.compile(r"<(?:plant|payoff):[a-z_]+>")
-USE_WHO = {"thermos": "TOMMO", "strap": "DANA"}
+USE_WHO = {"thermos": "TOMMO", "strap": "DANA", "camera": ""}
 
 
 def secs(text):
@@ -21,7 +22,8 @@ def secs(text):
 
 
 def parse(md):
-    scenes, cur, choice_n, pending = {}, None, 0, []   # pending: markers waiting for the next line's time
+    scenes, cur, choice_n, pending = {}, None, 0, []
+    places = {}   # pending: markers waiting for the next line's time
     last_t = 0.0
     last_choice = None
     for raw in md.splitlines():
@@ -34,6 +36,10 @@ def parse(md):
                 last_t, last_choice = 0.0, None
             continue
         if cur is None:
+            continue
+        nm = re.match(r"^\{near ([a-z_]+)\}\s+HALE \(thought\):\s*(.*)$", line)
+        if nm:
+            places[nm.group(1)] = TAG.sub("", nm.group(2)).strip()
             continue
         if line.startswith("{"):
             body = line.strip("{}")
@@ -91,16 +97,18 @@ def parse(md):
         last_t = t
     for lines in scenes.values():
         lines.sort(key=lambda e: e["at"])
+    scenes["_places"] = places
     return scenes
 
 
 def main():
     md = SCRIPT.read_text(encoding="utf-8")
     scenes = parse(md)
-    out = {"_about": "GENERATED for S0..S8 by tools/build_script.py from mission-1-v2-script.md (do not edit by hand). "
+    out = {"_about": "GENERATED for S0..S10 by tools/build_script.py from mission-1-v2-script.md (do not edit by hand). "
                      "Line actions: sub, subR, choice, use, gate, rifle, targets, snd, card, hint, ui, fade."}
     for s in SCENES:
         out[s.lower()] = scenes[s]
+    out["_places"] = scenes["_places"]
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     sys.stdout.buffer.write(("wrote %s: %s\n" % (OUT.name, ", ".join(f"{k}={len(v)}" for k, v in out.items() if isinstance(v, list)))).encode())
 

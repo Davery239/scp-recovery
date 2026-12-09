@@ -38,10 +38,6 @@ public final class MissionClient {
 	public static int freeze = 0;
 	public static final Identifier SOLDIER_SKIN = new Identifier(ScpMod.MOD_ID, "textures/entity/soldier_player.png");
 
-	private static KeyBinding lookKey;
-	/** The look-down key (the developer test tour holds it during the incident). */
-	public static KeyBinding lookKey() { return lookKey; }
-	private static boolean lookSent = false;
 	/** One spoken line on screen. Older lines move up and fade out while the new one comes in, so they can still be read. */
 	private static final class Cap { String who, text; boolean radio; int ticks, total, age; float slot = 0f; }
 	private static final java.util.ArrayList<Cap> caps = new java.util.ArrayList<>();
@@ -55,6 +51,12 @@ public final class MissionClient {
 	private static boolean lift = false; private static int liftTicks = 0;
 	private static boolean quiet = false;
 	private static boolean nv = false;
+	/** Hale's thoughts (the player character never speaks): italic, no name, above the subtitles. */
+	private static String thought = ""; private static int thoughtTicks = 0, thoughtTotal = 0;
+	/** Hiding (S9, S10): the picture darkens at the edges the further the player looks down. */
+	private static boolean hiding = false;
+	/** The player is hiding (S9 rocks, S10): the rifle is hugged low, out of the picture, so looking down shows the ground. */
+	public static boolean hiding() { return hiding; }
 	/** The wind has died (the turn, S7): no wind loop, no drifting snow. */
 	public static boolean calm = false;
 	private static int bumpTicks = -1;
@@ -76,7 +78,6 @@ public final class MissionClient {
 	private MissionClient() {}
 
 	public static void register() {
-		lookKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.scp_recovery.lookdown", GLFW.GLFW_KEY_C, "key.categories.scp_recovery"));
 		ClientPlayNetworking.registerGlobalReceiver(MissionNet.UI, (client, handler, buf, sender) -> {
 			String kind = buf.readString(); String text = buf.readString(); int a = buf.readInt(); int b = buf.readInt();
 			client.execute(() -> onUi(client, kind, text, a, b));
@@ -97,6 +98,7 @@ public final class MissionClient {
 		if (windLoop != null) { MinecraftClient.getInstance().getSoundManager().stop(windLoop); windLoop = null; }
 		TapeOverlay.reset();
 		clockBase = 17 * 3600 + 46 * 60; clockStart = 0;
+		thought = ""; thoughtTicks = 0; hiding = false;
 		comp = -1; nv = false; calm = false; lift = false; cineQueue.clear(); cineOpen = false; CinematicState.fovDelta = 0;
 	}
 
@@ -187,6 +189,9 @@ public final class MissionClient {
 				facePitch = b / 10f - mc.player.getPitch();
 				faceTicks = FACE_TICKS;
 			}
+			case "thought" -> { thought = text; thoughtTicks = a; thoughtTotal = a; }
+			case "hide" -> hiding = a == 1;
+			case "note" -> mc.setScreen(new IncidentNoteScreen(text, a));
 			case "comp" -> comp = a;
 			case "lift" -> { lift = a == 1; liftTicks = 0; }
 			case "cine" -> { cineQueue.add(text); }
@@ -273,19 +278,18 @@ public final class MissionClient {
 		for (Cap c : caps) { c.ticks--; c.age++; }
 		caps.removeIf(c -> c.ticks <= 0);
 		if (hintTicks > 0) hintTicks--;
+		if (thoughtTicks > 0) thoughtTicks--;
 		if (fade < fadeTarget) fade = Math.min(fadeTarget, fade + fadeStep); else if (fade > fadeTarget) fade = Math.max(fadeTarget, fade - fadeStep);
 		if (white < whiteTarget) white = Math.min(whiteTarget, white + whiteStep); else if (white > whiteTarget) white = Math.max(whiteTarget, white - whiteStep);
 
-		boolean held = mc.currentScreen == null && lookKey.isPressed();
-		if (held != lookSent) { lookSent = held; send("look", held ? 1 : 0); }
-		if (held) {
-			float want = 78f;
-			if (comp >= 0) want = 78f - 55f * (1f - comp / 100f);
-			mc.player.setPitch(MathHelper.lerp(0.25f, mc.player.getPitch(), want));
-		} else if (lift && freeze == 2) {
+		// Looking down is done with the mouse (there is no key). During the head-lift the head creeps up by itself after a short
+		// grace period, in uneven pulls, and the player holds it down by pulling the mouse back down.
+		if (lift && freeze >= 2 && mc.currentScreen == null && !cineOpen) {
 			liftTicks++;
-			// the head tries to rise by itself once the grace period is over
-			if (liftTicks > 40) mc.player.setPitch(mc.player.getPitch() - 0.15f);
+			if (liftTicks > 40) {
+				double pull = 0.22 + 0.12 * Math.max(0, Math.sin(liftTicks * 0.09)) + Math.min(0.2, (liftTicks - 40) / 1200.0);
+				mc.player.setPitch(mc.player.getPitch() - (float) pull);
+			}
 		}
 		if (comp >= 0) PostFx.setDazed(mc, 0.3f + 0.6f * (1f - comp / 100f));
 		else if (!cineOpen && mc.currentScreen == null && skinOverride) PostFx.setDazed(mc, 0f);
@@ -347,7 +351,7 @@ public final class MissionClient {
 		if (mc.player == null || mc.currentScreen instanceof CinematicScreen) return;
 		int w = ctx.getScaledWindowWidth(), h = ctx.getScaledWindowHeight();
 		long ms = System.currentTimeMillis();
-		boolean scoped = zoom < -20f && mc.currentScreen == null;
+		boolean scoped = false;   // the old scope overlay is unused: aiming is down the rifle's own sight, and a story zoom must not look like a scope
 
 		// ---- full-screen layers first, so all text sits on top of them
 		if (skinOverride && freeze != 99) {
@@ -361,6 +365,18 @@ public final class MissionClient {
 		}
 		// the tape picture effects (scanlines, tearing, noise) go on the picture, underneath all text so words stay clean
 		if (skinOverride) TapeOverlay.draw(ctx, w, h, comp >= 0 ? 0.35f + 0.5f * (1f - comp / 100f) : quiet ? 0.45f : lift ? 0.3f : 0.04f, false, false);
+		if (hiding) {
+			// eyes down: the edges close in the further you look at the ground (nothing is hidden: it is a feeling, not a blindfold)
+			float down = MathHelper.clamp((mc.player.getPitch() - 35f) / 40f, 0f, 1f);
+			if (down > 0.01f) {
+				com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+				ctx.setShaderColor(1f, 1f, 1f, 0.85f * down);
+				ctx.drawTexture(new Identifier(ScpMod.MOD_ID, "textures/gui/cine/vignette.png"), 0, 0, w, h, 0, 0, 256, 256, 256, 256);
+				ctx.drawTexture(new Identifier(ScpMod.MOD_ID, "textures/gui/cine/vignette.png"), 0, 0, w, h, 0, 0, 256, 256, 256, 256);
+				ctx.setShaderColor(1f, 1f, 1f, 1f);
+				ctx.fill(0, 0, w, h, Ui.argb(0.22f * down, 0x000000));
+			}
+		}
 		if (scoped) {
 			com.mojang.blaze3d.systems.RenderSystem.enableBlend();
 			ctx.setShaderColor(1f, 1f, 1f, 0.9f);
@@ -544,6 +560,17 @@ public final class MissionClient {
 				if (p.startsWith(" ")) x += keycapBig(ctx, p.substring(1), x, hy, a) + 8;
 				else x += Ui.text(ctx, p, Ui.SUB, x, hy - Ui.SUB.capHeight() / 2f, Ui.WHITE, a, Ui.LEFT) + 8;
 			}
+		}
+
+		// ---- Hale's thought: italic, no name, no panel, in the middle of the screen above the subtitles. It is inside his head,
+		// so it must never look like a line someone says.
+		if (thoughtTicks > 0 && !thought.isEmpty()) {
+			float a = Math.min(1f, thoughtTicks / 12f) * Math.min(1f, (thoughtTotal - thoughtTicks) / 6f + 0.05f);
+			float ty = (caps.isEmpty() ? h - 104f : captionTop - 34f) - (hintTicks > 0 ? 30f : 0f);
+			var txt = net.minecraft.text.Text.literal(thought).setStyle(net.minecraft.text.Style.EMPTY.withFont(Ui.SUB.id()).withItalic(true));
+			int tw = mc.textRenderer.getWidth(txt);
+			Ui.scrim(ctx, w / 2, Math.round(ty - 8), Math.round(ty + 16), tw / 2 + 40, 0.45f * a);
+			ctx.drawText(mc.textRenderer, txt, w / 2 - tw / 2, Math.round(ty), Ui.argb(a, 0xE6E2D8), true);
 		}
 
 		// ---- decision: red label, the question, a draining line, numbered answers

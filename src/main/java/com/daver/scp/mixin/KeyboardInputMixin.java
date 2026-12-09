@@ -14,7 +14,7 @@ public abstract class KeyboardInputMixin extends net.minecraft.client.input.Inpu
 	private void scp$freeze(boolean slowDown, float f, CallbackInfo ci) {
 		if (MissionClient.freeze > 0) {
 			this.movementForward = 0; this.movementSideways = 0; this.jumping = false;
-			this.sneaking = false;   // no getting up from the bench
+			this.sneaking = MissionClient.freeze == 3;   // 3: crouched in the rocks; otherwise no getting up from the bench
 			this.pressingForward = false; this.pressingBack = false; this.pressingLeft = false; this.pressingRight = false;
 		}
 	}

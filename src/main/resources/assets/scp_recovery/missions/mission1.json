@@ -1,5 +1,5 @@
 {
- "_about": "GENERATED for S0..S8 by tools/build_script.py from mission-1-v2-script.md (do not edit by hand). Line actions: sub, subR, choice, use, gate, rifle, targets, snd, card, hint, ui, fade.",
+ "_about": "GENERATED for S0..S10 by tools/build_script.py from mission-1-v2-script.md (do not edit by hand). Line actions: sub, subR, choice, use, gate, rifle, targets, snd, card, hint, ui, fade.",
  "s0": [
   {
    "at": 3.0,
@@ -1635,6 +1635,13 @@
    "secs": 3.3
   },
   {
+   "at": 1.6,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "Oh fuck. Fuck, fuck, fuck—",
+   "secs": 3.0
+  },
+  {
    "at": 4.0,
    "do": "subR",
    "who": "CAPTAIN",
@@ -1642,7 +1649,7 @@
    "secs": 4.2
   },
   {
-   "at": 8.0,
+   "at": 8.7,
    "do": "subR",
    "who": "DANA",
    "text": "It's coming— it's coming at me—",
@@ -1698,18 +1705,272 @@
    "secs": 3.1
   },
   {
-   "at": 35.0,
+   "at": 34.6,
    "do": "sub",
    "who": "WALKER",
    "text": "Hale. It is following him. To us.",
    "secs": 3.5
   },
   {
-   "at": 38.0,
+   "at": 39.0,
    "do": "sub",
    "who": "WALKER",
    "text": "Run.",
    "secs": 2.4
   }
- ]
+ ],
+ "s9": [
+  {
+   "at": 1.0,
+   "do": "sub",
+   "who": "WALKER",
+   "text": "Here. Take it. Do not ask. Downhill! Do not look back!",
+   "secs": 4.8
+  },
+  {
+   "at": 6.0,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "Where are you? Where did you go? Sarge!",
+   "secs": 3.8
+  },
+  {
+   "at": 12.0,
+   "do": "subR",
+   "who": "WALKER",
+   "text": "Reed, go down the valley! Away from us!",
+   "secs": 3.8
+  },
+  {
+   "at": 17.0,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "Fuck— I can hear it, I can hear it behind me—",
+   "secs": 4.2
+  },
+  {
+   "at": 24.0,
+   "do": "subR",
+   "who": "OFFICER",
+   "text": "Nine Alpha, Control. Report status.",
+   "secs": 3.6
+  },
+  {
+   "at": 28.0,
+   "do": "subR",
+   "who": "WALKER",
+   "text": "Status is we are dying, Control.",
+   "secs": 3.4
+  },
+  {
+   "at": 34.0,
+   "do": "sub",
+   "who": "",
+   "text": "[gunfire above you. close.]",
+   "secs": 3.1
+  },
+  {
+   "at": 40.0,
+   "do": "subR",
+   "who": "WALKER",
+   "text": "Hale. Keep going. I will slow it down.",
+   "secs": 3.8
+  },
+  {
+   "at": 46.0,
+   "do": "subR",
+   "who": "WALKER",
+   "text": "Bullets do nothing. But they make noise. Noise is something.",
+   "secs": 5.2
+  },
+  {
+   "at": 54.0,
+   "do": "subR",
+   "who": "WALKER",
+   "text": "The photo. Her name's Emily. Hold on to it.",
+   "secs": 4.1
+  },
+  {
+   "at": 60.0,
+   "do": "subR",
+   "who": "WALKER",
+   "text": "Boots, Hale. Whatever you hear. Look at your boots.",
+   "secs": 4.6
+  },
+  {
+   "at": 66.0,
+   "do": "sub",
+   "who": "",
+   "text": "[static.]",
+   "secs": 2.4
+  },
+  {
+   "at": 70.0,
+   "do": "sub",
+   "who": "",
+   "text": "[a scream above you. Walker's channel goes quiet.]",
+   "secs": 4.5
+  },
+  {
+   "at": 80.0,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "I'm in the trees. I'm in the trees, I don't know where I am—",
+   "secs": 5.2
+  },
+  {
+   "at": 80.5,
+   "do": "gate",
+   "id": "rocks"
+  },
+  {
+   "at": 88.0,
+   "do": "sub",
+   "who": "",
+   "text": "[something huge crashes through the forest behind you.]",
+   "secs": 4.8
+  },
+  {
+   "at": 92.0,
+   "do": "sub",
+   "who": "",
+   "text": "[get down. get into the rocks.]",
+   "secs": 3.3
+  },
+  {
+   "at": 95.0,
+   "do": "sub",
+   "who": "",
+   "text": "[you dive between the rocks. Tommo's thermos clanks on the stone.]",
+   "secs": 5.5
+  },
+  {
+   "at": 100.0,
+   "do": "sub",
+   "who": "",
+   "text": "[it is passing. a few metres away. eyes down.]",
+   "secs": 4.3
+  },
+  {
+   "at": 110.0,
+   "do": "sub",
+   "who": "",
+   "text": "[it is gone.]",
+   "secs": 2.4
+  },
+  {
+   "at": 115.0,
+   "do": "subR",
+   "who": "TOMMO",
+   "text": "Please. Please, I didn't mean to, I just wanted to—",
+   "secs": 4.6
+  },
+  {
+   "at": 122.0,
+   "do": "sub",
+   "who": "",
+   "text": "[a scream, far down the valley. it stops.]",
+   "secs": 4.0
+  },
+  {
+   "at": 130.0,
+   "do": "sub",
+   "who": "",
+   "text": "[silence. only snow.]",
+   "secs": 2.7
+  },
+  {
+   "at": 138.0,
+   "do": "sub",
+   "who": "",
+   "text": "[the photo has fallen open beside you. a girl, maybe twelve, laughing.]",
+   "secs": 5.8
+  },
+  {
+   "at": 150.0,
+   "do": "subR",
+   "who": "OFFICER",
+   "text": "Nine Alpha, Control. Any station, respond.",
+   "secs": 4.0
+  },
+  {
+   "at": 160.0,
+   "do": "sub",
+   "who": "",
+   "text": "[further down, a small blue light in the snow. the camera, face up.]",
+   "secs": 5.7
+  },
+  {
+   "at": 166.0,
+   "do": "sub",
+   "who": "",
+   "text": "[eyes down. destroy it.]",
+   "secs": 2.9
+  },
+  {
+   "at": 167.0,
+   "do": "use",
+   "id": "camera",
+   "who": ""
+  },
+  {
+   "at": 175.0,
+   "do": "sub",
+   "who": "",
+   "text": "[the screen cracks. the light goes out.]",
+   "secs": 3.9
+  },
+  {
+   "at": 185.0,
+   "do": "subR",
+   "who": "OFFICER",
+   "text": "Nine Alpha. Respond.",
+   "secs": 2.6
+  }
+ ],
+ "s10": [
+  {
+   "at": 1.0,
+   "do": "sub",
+   "who": "",
+   "text": "[crying again. coming back up the gully.]",
+   "secs": 4.0
+  },
+  {
+   "at": 8.0,
+   "do": "sub",
+   "who": "",
+   "text": "[it is walking. slowly. towards you.]",
+   "secs": 3.7
+  },
+  {
+   "at": 16.0,
+   "do": "sub",
+   "who": "",
+   "text": "[it stops beside you.]",
+   "secs": 2.8
+  },
+  {
+   "at": 20.0,
+   "do": "sub",
+   "who": "",
+   "text": "[your head starts to lift on its own.]",
+   "secs": 3.8
+  },
+  {
+   "at": 24.0,
+   "do": "sub",
+   "who": "",
+   "text": "[boots. look at your boots.]",
+   "secs": 3.1
+  },
+  {
+   "at": 34.0,
+   "do": "sub",
+   "who": "",
+   "text": "[it stands there for a long time.]",
+   "secs": 3.5
+  }
+ ],
+ "_places": {}
 }

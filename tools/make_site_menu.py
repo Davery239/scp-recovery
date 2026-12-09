@@ -77,6 +77,17 @@ def mc_width(text, scale=1): return (sum(mc_glyph(ch)[1] + 1 for ch in text) - 1
 # ====================================================================== the room
 R = Model(2048, 2048, 19)
 B = R.B
+def octo(name, bone, axis, c, W, a0, a1, mat):
+    """An 8-sided bar (pipe, tyre) the Create way: four boxes, W across the flats and (W * 0.414) thick, at 0, 45, 90 and 135
+    degrees round the bar's own axis. Their union is a regular octagon. axis: 'x' or 'z'; c: the centre in the other two axes."""
+    t = W * 0.4142
+    for k, (w, h, ang) in enumerate(((W, t, 0), (t, W, 0), (W, t, 45), (t, W, 45))):
+        if axis == "z":
+            lo, hi = (c[0] - w / 2, c[1] - h / 2, a0), (c[0] + w / 2, c[1] + h / 2, a1); piv = (c[0], c[1], (a0 + a1) / 2)
+            B(f"{name}_{k}", bone, lo, hi, mat, rz=ang, pivot=piv)
+        else:
+            lo, hi = (a0, c[1] - h / 2, c[0] - w / 2), (a1, c[1] + h / 2, c[0] + w / 2); piv = ((a0 + a1) / 2, c[1], c[0])
+            B(f"{name}_{k}", bone, lo, hi, mat, ax=ang, pivot=piv)
 XL, XR, ZB, ZF, CH = -112, 112, -144, 40, 72          # walls, back, front, ceiling height
 # floor, ceiling, walls
 B("floor", "body", (XL, -4, ZB), (XR, 0, ZF), "floor")
@@ -97,6 +108,12 @@ B("door_recess", "body", (-40, 0, ZB - 12), (40, 66, ZB - 10), "dark")
 B("door_l", "door", (-32, 0, ZB - 8), (0, 58, ZB - 4), "blast")
 B("door_r", "door", (0, 0, ZB - 8), (32, 58, ZB - 4), "blast")
 B("door_seam", "door", (-0.5, 0, ZB - 4.2), (0.5, 58, ZB - 3.6), "dark")
+# interlocking teeth down the join, painted like the hazard frame: yellow diamonds from one leaf, black from the other,
+# each set at its own depth so the overlaps never flicker. Together they read as one yellow-and-black zig-zag.
+for i, y in enumerate(range(3, 58, 5)):
+    side = -1 if i % 2 else 1
+    B(f"door_tooth{i}", "door", (side * 1.25 - 2.25, y - 2.25, ZB - 4.0), (side * 1.25 + 2.25, y + 2.25, ZB - (3.4 if side > 0 else 3.1)),
+      "tooth_l" if side > 0 else "tooth_r", rz=45)
 for i, y in enumerate((10, 26, 42)):
     B(f"door_bar{i}", "door", (-30, y, ZB - 4), (30, y + 3, ZB - 2.8), "steel")
 B("door_wheel", "door", (-5, 28, ZB - 3), (5, 38, ZB - 2), "steel")
@@ -185,10 +202,23 @@ B("table_cup", "body", (-54, 20, -62), (-51, 24, -59), "white")
 for i, (x, z) in enumerate(((-56, -110), (0, -110), (56, -110), (-56, -60), (0, -60), (56, -60), (-56, -10), (0, -10), (56, -10))):
     B(f"light{i}", "body", (x - 14, CH - 1.5, z - 7), (x + 14, CH, z + 7), "lightpanel")
     B(f"light_rim{i}", "body", (x - 15, CH - 1, z - 8), (x + 15, CH, z + 8), "steel")
-B("pipe1", "body", (XR - 22, CH - 8, ZB), (XR - 18, CH - 4, ZF), "piperd")
-B("pipe2", "body", (XR - 30, CH - 7, ZB), (XR - 27, CH - 4, ZF), "steel")
+octo("pipe1", "body", "z", (XR - 20, CH - 6), 4, ZB, ZF, "piperd")
+octo("pipe2", "body", "z", (XR - 28.5, CH - 5.5), 3, ZB, ZF, "steel")
+octo("pipe3", "body", "x", (ZB + 3, CH - 3), 3.5, XL + 22, XR - 31, "steel")
+octo("pipe4", "body", "x", (ZB + 7, CH - 2.5), 2.5, XL + 22, XR - 31, "pipeyel")
+for i, x in enumerate(range(-80, 80, 32)):
+    B(f"bclamp{i}", "body", (x, CH - 5.5, ZB), (x + 2, CH, ZB + 9), "dark")
+# 45-degree strips where the walls meet the floor and the ceiling (as in the Foundation corridors); square bars turned 45
+# degrees on the corner line, so only a slanted face shows. The right floor strip stops short of the exit door.
+def bevel(name, axis, c, a0, a1, mat, r=2.0):
+    if axis == "z": B(name, "body", (c[0] - r, c[1] - r, a0), (c[0] + r, c[1] + r, a1), mat, rz=45, pivot=(c[0], c[1], (a0 + a1) / 2))
+    else: B(name, "body", (a0, c[1] - r, c[0] - r), (a1, c[1] + r, c[0] + r), mat, ax=45, pivot=((a0 + a1) / 2, c[1], c[0]))
+bevel("bev_fl", "z", (XL, 0), ZB, ZF, "walldark"); bevel("bev_fr", "z", (XR, 0), -114, ZF, "walldark")
+bevel("bev_fbl", "x", (ZB, 0), XL, -44, "walldark"); bevel("bev_fbr", "x", (ZB, 0), 44, XR, "walldark")
+bevel("bev_cr", "z", (XR, CH), ZB, ZF, "concrete", 3.0)
+bevel("bev_cb", "x", (ZB, CH), XL + 22, XR, "concrete", 3.0)
 for i, z in enumerate(range(-136, 40, 32)):
-    B(f"pclamp{i}", "body", (XR - 31, CH - 9, z), (XR - 17, CH - 3, z + 2), "dark")
+    B(f"pclamp{i}", "body", (XR - 31, CH - 8.5, z), (XR - 17, CH, z + 2), "dark")
 B("duct", "body", (XL, CH - 12, ZB), (XL + 22, CH, ZF), "duct")
 B("cam_mount", "body", (XR - 12, CH - 6, ZB), (XR - 8, CH, ZB + 4), "dark")
 B("cam_body", "cam", (XR - 16, CH - 12, ZB + 2), (XR - 4, CH - 6, ZB + 12), "white")
@@ -203,7 +233,8 @@ RB = {"body": (None, (0, 0, 0)), "door": ("body", (0, 0, 0)), "warn_l": ("body",
       "cam": ("body", (XR - 10, CH - 6, ZB + 4))}
 R.geo("geometry.scp_site_room", RB, "geo/menu/site_room.geo.json", (16, 6))
 
-BASE = {"floor": (150, 152, 150), "ceil": (200, 200, 196), "wall": (196, 196, 190), "walldark": (78, 84, 88), "stripe": (196, 160, 40),
+BASE = {"floor": (136, 138, 138), "ceil": (122, 124, 126), "concrete": (104, 106, 108), "pipeyel": (200, 162, 40),
+        "tooth_l": (220, 180, 30), "tooth_r": (30, 32, 34), "wall": (196, 196, 190), "walldark": (78, 84, 88), "stripe": (196, 160, 40),
         "dark": (34, 36, 38), "blast": (98, 108, 118), "steel": (138, 142, 146), "hazard": (220, 180, 30), "signdark": (40, 44, 48),
         "amber": (255, 160, 40), "yellow": (222, 186, 40), "logo": (226, 226, 220), "cabinet": (112, 118, 124), "cabinet2": (124, 130, 136),
         "machine": (40, 40, 44), "green": (60, 240, 120), "red": (210, 40, 30), "screen": (90, 200, 255), "white": (226, 226, 222),
@@ -212,6 +243,12 @@ BASE = {"floor": (150, 152, 150), "ceil": (200, 200, 196), "wall": (196, 196, 19
         "seat": (40, 42, 46), "filing": (108, 116, 104), "doorgrey": (120, 128, 134), "glass": (150, 190, 210), "exitsign": (40, 220, 110),
         "plastic": (70, 90, 120), "lightpanel": (250, 248, 238), "piperd": (180, 40, 30), "duct": (150, 154, 156), "yellowsign": (230, 200, 40)}
 EMISSIVE = {"amber", "green", "red", "screen", "terminal", "exitsign", "lightpanel"}
+LIGHTS = ((-56, -110), (0, -110), (56, -110), (-56, -60), (0, -60), (56, -60), (-56, -10), (0, -10), (56, -10))
+def floor_light(x, z):
+    d = min(((x - lx) ** 2 + (z - lz) ** 2) ** 0.5 for lx, lz in LIGHTS)
+    f = 1.14 if d < 13 else 1.04 if d < 22 else 0.92 if d < 30 else 0.82   # three hard steps, no smooth gradient
+    if x < XL + 3 or x > XR - 3 or z < ZB + 3: f *= 0.8                     # a dark band along the walls
+    return f
 def paint_room():
     # Flat, deliberate Minecraft-style pixels at 16 texels per block: base colour, one face shade, and hand-placed pattern lines. No random noise.
     img = Image.new("RGBA", (R.tw, R.th), (0, 0, 0, 0)); px = img.load()
@@ -225,10 +262,13 @@ def paint_room():
                     if mat == "floor":
                         if i % 16 == 0 or j % 16 == 0: s *= 0.80                   # tile grout
                         elif ((i // 16) + (j // 16)) % 2: s *= 0.94                # checker
+                        if k == "up": s *= floor_light(XR - i - 0.5, ZB + j + 0.5)  # stepped pools of light under the lamps
                     elif mat == "ceil":
                         if i % 24 == 0 or j % 24 == 0: s *= 0.84
                     elif mat == "wall":
                         if i % 32 == 0 or j % 24 == 0: s *= 0.88                   # panel seams
+                    elif mat in ("piperd", "pipeyel", "steel") and k in ("up", "down") and fh > 40:
+                        if j % 32 < 2: s *= 0.78                                   # pipe joints
                     elif mat == "hazard":
                         if ((i + j) // 3) % 2: c = (24, 24, 24)
                     elif mat == "blast":

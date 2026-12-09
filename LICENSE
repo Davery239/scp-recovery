@@ -9,7 +9,17 @@ It is based on the SCP Foundation (https://scp-wiki.wikidot.com), which is
 licensed CC BY-SA 3.0, so this work is shared under the same licence.
 
 Parts made by others, under their own licences:
-- SCP-096 by Dr Dark; SCP-999 by ProfSnider; the SCP Wiki and its authors (CC BY-SA 3.0).
+- SCP-096 by Dr Dan; SCP-999 by ProfSnider; the SCP Wiki and its authors (CC BY-SA 3.0).
+- SCP-096's scream from SCP: Containment Breach by Undertow Games and
+  contributors (CC BY-SA 3.0), https://github.com/Regalis11/scpcb.
+- SCP-096's crying: "Man Crying and Whimmering" by qubodup (CC BY 4.0),
+  https://freesound.org/people/qubodup/sounds/200428/ (trimmed to a 44 s loop, mono).
+- The rifle shot and reload: the E11 rifle from SCP: Secret Laboratory by
+  Northwood Studios (CC BY-SA 3.0), https://scpslgame.com (mono; the reload
+  is assembled from its magazine and bolt sounds).
+- SCP-096's rage, charge and calm-down sounds, its chase music and warning drums,
+  and the thermos clank: also from SCP: Secret Laboratory by Northwood Studios
+  (CC BY-SA 3.0), https://scpslgame.com (loudness evened; the placed ones mono).
 - Oswald font by The Oswald Project Authors (SIL Open Font License 1.1),
   see src/main/resources/assets/scp_recovery/font/oswald_ofl.txt.
 - Voices generated with Kokoro-82M by hexgrad (Apache License 2.0) and

@@ -24,6 +24,10 @@ public final class SceneScript {
 	private static final String PATH = "/assets/scp_recovery/missions/mission1.json";
 	private static final java.util.Set<String> TYPES = java.util.Set.of("sub", "subR", "snd", "card", "hint", "ui", "fade", "choice", "use", "gate", "rifle", "targets");
 	private static Map<String, List<Line>> scenes = null;
+	private static final Map<String, String> places = new HashMap<>();
+
+	/** Hale's thought for a place on the escape route ("hiker", "truck"), or "" (from the script's {near place} lines). */
+	public static synchronized String place(String id) { if (scenes == null) scenes = load(); return places.getOrDefault(id, ""); }
 
 	public static synchronized List<Line> lines(String scene) {
 		if (scenes == null) scenes = load();
@@ -40,6 +44,7 @@ public final class SceneScript {
 			JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
 			int count = 0;
 			for (Map.Entry<String, JsonElement> e : root.entrySet()) {
+				if (e.getKey().equals("_places")) { places.clear(); for (var p : e.getValue().getAsJsonObject().entrySet()) places.put(p.getKey(), p.getValue().getAsString()); continue; }
 				if (e.getKey().startsWith("_")) continue;   // comments
 				List<Line> list = new ArrayList<>();
 				JsonArray arr = e.getValue().getAsJsonArray();

@@ -55,6 +55,12 @@ loom {
 			vmArg "-Dscp.selftest=ahead"
 			runDir "run"
 		}
+		selftestEscape {
+			server()
+			name "Self test: the escape (caught three times, then S10 both ways)"
+			vmArg "-Dscp.selftest=escape"
+			runDir "run"
+		}
 		// the game itself without a launcher or an account, for the hands-off test tour: gradlew runTour --offline -x downloadAssets
 		// (it uses the game assets the Modrinth app has already downloaded, and its own folder, run-client)
 		tour {

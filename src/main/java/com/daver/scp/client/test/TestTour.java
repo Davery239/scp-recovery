@@ -51,7 +51,10 @@ public final class TestTour {
 	private static boolean mapMode = false, stepMode = false, calmMode = false, cineMode = false, recording = false, walkMode = false, storyMode = false, heightMode = false;
 	private static String walkScene = "s3", storyFrom = "s0", storyUntil = "s6";
 	private static double storySecs = 1500;   // the longest a recording may run
-	private static int steerTo = -1;   // index of the PATH_GULLY point the walking player steers towards (-1 = off)
+	private static int steerTo = -1;
+	/** The points the walking player steers along; null = PATH_GULLY (uphill). */
+	private static double[][] steerPath = null;
+	private static boolean escapeMode = false, modelsMode = false;   // index of the PATH_GULLY point the walking player steers towards (-1 = off)
 	static boolean walking = false;
 	private static boolean menuDone = false, looking = false, periodic = false, gunMode = false, sprinting = false;
 	private static float turnPerTick = 0;
@@ -73,7 +76,9 @@ public final class TestTour {
 			if (w.startsWith("story1|")) { storyMode = true; storyFrom = "s1"; storyUntil = "s2"; storySecs = 420; w = w.substring(7); }   // the whole cabin scene
 			if (w.startsWith("story6|")) { storyMode = true; storyFrom = "s6"; storyUntil = "flow"; storySecs = 300; w = w.substring(7); }   // the climax: overwatch, the turn, the incident, the end
 			if (w.startsWith("story2|")) { storyMode = true; storyFrom = "s2"; storyUntil = "s3"; w = w.substring(7); }   // re-take the storm drop only
-			if (w.startsWith("height|")) { heightMode = true; w = w.substring(7); }   // the player beside the squad, in third person
+			if (w.startsWith("height|")) { heightMode = true; w = w.substring(7); }
+			if (w.startsWith("models|")) { modelsMode = true; w = w.substring(7); }   // the quality review: the main menu, then every model in daylight from each side
+			if (w.startsWith("escape|")) { escapeMode = true; w = w.substring(7); }   // play the escape like a player: run, hide, eyes down, destroy the camera, S10   // the player beside the squad, in third person
 			if (!w.isEmpty()) worldName = w;
 		} catch (Exception ignored) {}
 		flag.delete();
@@ -83,7 +88,7 @@ public final class TestTour {
 		try { Files.createDirectories(frames); Files.createDirectories(stills); } catch (Exception e) { ScpMod.LOGGER.error("tour dirs", e); }
 		ClientLifecycleEvents.CLIENT_STARTED.register(c -> GLFW.glfwMaximizeWindow(c.getWindow().getHandle()));   // the size a player sees
 		ClientTickEvents.END_CLIENT_TICK.register(TestTour::tick);
-		if (gunMode) buildGunScript(); else if (mapMode) buildMapScript(); else if (stepMode) buildStepScript(); else if (calmMode) buildCalmScript(); else if (cineMode) buildCineScript(); else if (walkMode) buildWalkScript(); else if (storyMode) buildStoryScript(); else if (heightMode) buildHeightScript(); else buildScript();
+		if (gunMode) buildGunScript(); else if (mapMode) buildMapScript(); else if (stepMode) buildStepScript(); else if (calmMode) buildCalmScript(); else if (cineMode) buildCineScript(); else if (walkMode) buildWalkScript(); else if (storyMode) buildStoryScript(); else if (heightMode) buildHeightScript(); else if (escapeMode) buildEscapeScript(); else if (modelsMode) buildModelsScript(); else buildScript();
 		log("tour armed, world = " + worldName);
 	}
 
@@ -364,6 +369,70 @@ public final class TestTour {
 		at(3, () -> { try { WRITER.awaitTermination(60, TimeUnit.SECONDS); } catch (InterruptedException ignored) {} mc.scheduleStop(); });
 	}
 
+	/** The escape (S9, S10) played like a player would: sprint down the gully, hide at the first rocks with eyes down while it passes,
+	 *  walk to the camera and right-click it, then keep eyes down through the return. Stills every 3 s, and at the moments that matter. */
+	private static void buildEscapeScript() {
+		MinecraftClient mc = MinecraftClient.getInstance();
+		double[][] g = com.daver.scp.world.MountainHeight.PATH_GULLY;
+		double[][] down = new double[g.length - 2][];
+		for (int i = 0; i < g.length - 3; i++) down[i] = g[g.length - 2 - i];   // from below the ridge down to the bend at the bottom (-75, -128)
+		double[] rock = com.daver.scp.world.MountainHeight.HIDE_ROCKS[2];
+		down[g.length - 3] = new double[] {rock[0], rock[1] + 3.3};   // the path side of the first hiding rock
+		at(1.0, () -> { label = "loading_world"; log("loading " + worldName); mc.createIntegratedServerLoader().start(new SiteMenuScreen(), worldName); });
+		waitFor(() -> mc.world != null && mc.player != null && mc.currentScreen == null, 120, () -> { label = "in_world"; log("in world"); });
+		at(3.0, () -> { periodic = true; label = "s9"; mission("s9"); });
+		at(2.5, () -> still("s9_start"));
+		at(1.0, () -> { steerPath = down; steerTo = 0; walking = true; sprinting = true; label = "s9_run"; log("running down the gully"); });
+		waitFor(() -> !walking, 240, () -> { sprinting = false; label = "s9_rocks"; log("at the rocks: " + com.daver.scp.mission.MissionController.scene()); });
+		waitFor(() -> com.daver.scp.client.MissionClient.freeze == 3, 60, () -> { looking = true; label = "s9_hiding"; still("s9_hiding"); log("hiding, eyes down"); });
+		waitFor(() -> mc.world != null && camera(mc) != null, 200, () -> { looking = false; label = "s9_camera"; still("s9_camera_seen"); });
+		at(0.5, () -> { var c = camera(mc); if (c != null) { steerPath = new double[][] {{c.getX(), c.getZ()}}; steerTo = 0; walking = true; } log("walking to the camera"); });
+		waitFor(() -> !walking, 30, () -> {
+			var c = camera(mc);
+			if (c != null && mc.interactionManager != null) {
+				mc.player.setPitch(60f);
+				mc.interactionManager.interactEntity(mc.player, c, net.minecraft.util.Hand.MAIN_HAND);
+				log("right-clicked the camera at " + String.format("%.1f", mc.player.distanceTo(c)) + " blocks");
+			}
+		});
+		at(1.5, () -> still("s9_camera_cracked"));
+		waitFor(() -> com.daver.scp.mission.MissionController.scene().equals("s10"), 60, () -> { looking = true; label = "s10"; log("S10, eyes down"); });
+		at(20, () -> still("s10_beside"));
+		at(6, () -> still("s10_lift"));
+		waitFor(() -> com.daver.scp.mission.MissionController.scene().equals("end"), 90, () -> { label = "end"; log("S10 result: " + com.daver.scp.mission.Escape.result()); still("end"); });
+		at(8, () -> { periodic = false; log("escape tour finished"); WRITER.shutdown(); });
+		at(4, () -> { try { WRITER.awaitTermination(60, TimeUnit.SECONDS); } catch (InterruptedException ignored) {} mc.scheduleStop(); });
+	}
+
+	/** The quality review: stills of the main menu and its credits, then every model set out in daylight (ModelShow), then the rifle in hand. */
+	private static void buildModelsScript() {
+		MinecraftClient mc = MinecraftClient.getInstance();
+		at(4.0, () -> still("menu_a"));
+		at(5.0, () -> still("menu_b"));
+		at(5.0, () -> still("menu_c"));
+		at(0.5, () -> mc.setScreen(new com.daver.scp.client.menu.MenuCreditsScreen(mc.currentScreen)));
+		at(2.5, () -> still("menu_credits"));
+		at(0.5, () -> mc.setScreen(new SiteMenuScreen()));
+		at(1.0, () -> { label = "loading_world"; log("loading " + worldName); mc.createIntegratedServerLoader().start(new SiteMenuScreen(), worldName); });
+		waitFor(() -> mc.world != null && mc.player != null && mc.currentScreen == null, 120, () -> { label = "in_world"; log("in world"); });
+		at(3.0, () -> { mc.options.hudHidden = true; var sp = mc.getServer().getPlayerManager().getPlayer(mc.player.getUuid()); mc.getServer().execute(() -> com.daver.scp.mission.ModelShow.begin(sp)); });
+		at(4.0, () -> log("views: " + com.daver.scp.mission.ModelShow.views().size()));
+		for (int i = 0; i < 24; i++) {
+			final int k = i;
+			at(0.2, () -> { if (k < com.daver.scp.mission.ModelShow.views().size()) mc.getServer().execute(() -> com.daver.scp.mission.ModelShow.view(k)); });
+			at(k == 0 ? 6.0 : 2.2, () -> { if (k < com.daver.scp.mission.ModelShow.views().size()) still("model_" + com.daver.scp.mission.ModelShow.views().get(k).name()); });
+		}
+		at(0.5, () -> { mc.getServer().execute(com.daver.scp.mission.ModelShow::end); mc.options.hudHidden = false; });
+		at(1.0, () -> { periodic = false; log("models tour finished"); WRITER.shutdown(); });
+		at(4, () -> { try { WRITER.awaitTermination(60, TimeUnit.SECONDS); } catch (InterruptedException ignored) {} mc.scheduleStop(); });
+	}
+
+	private static net.minecraft.entity.decoration.InteractionEntity camera(MinecraftClient mc) {
+		if (mc.world == null || mc.player == null) return null;
+		for (var e : mc.world.getEntities()) if (e instanceof net.minecraft.entity.decoration.InteractionEntity ie && ie.squaredDistanceTo(mc.player) < 40 * 40) return ie;
+		return null;
+	}
+
 	private static void at(double delay, Runnable r) { steps.add(new Step(delay, null, 0, r)); }
 	private static void waitFor(BooleanSupplier c, double timeout, Runnable r) { steps.add(new Step(0, c, timeout, r)); }
 	private static void scene(double delay, String name, double hold) {
@@ -385,12 +454,12 @@ public final class TestTour {
 		// inputs the scenes need, set directly on the game's key bindings (nothing is sent to the operating system)
 		mc.options.forwardKey.setPressed(walking);
 		if (walking && mc.player != null && steerTo >= 0) {   // follow the gully point by point
-			double[][] g = com.daver.scp.world.MountainHeight.PATH_GULLY;
+			double[][] g = steerPath != null ? steerPath : com.daver.scp.world.MountainHeight.PATH_GULLY;
 			if (steerTo < g.length && Math.hypot(g[steerTo][0] - mc.player.getX(), g[steerTo][1] - mc.player.getZ()) < 3) steerTo++;
 			if (steerTo >= g.length) walking = false;
 			if (steerTo < g.length) mc.player.setYaw((float) Math.toDegrees(Math.atan2(-(g[steerTo][0] - mc.player.getX()), g[steerTo][1] - mc.player.getZ())));
 		} else if (walking && mc.player != null && !storyMode) mc.player.setYaw(-90f);   // the path to the ridge runs east
-		if (MissionClient.lookKey() != null) MissionClient.lookKey().setPressed(looking);
+		if (looking && mc.player != null) mc.player.setPitch(net.minecraft.util.math.MathHelper.lerp(0.25f, mc.player.getPitch(), 78f));   // eyes on your boots, with the mouse
 		mc.options.sprintKey.setPressed(sprinting);
 		if (turnPerTick != 0 && mc.player != null) mc.player.setYaw(mc.player.getYaw() + turnPerTick);
 		if (!menuDone && !com.daver.scp.client.menu.MenuDemo.active && mc.currentScreen instanceof SiteMenuScreen) menuDone = true;   // no menu demo armed

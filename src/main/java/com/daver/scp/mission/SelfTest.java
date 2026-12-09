@@ -61,7 +61,8 @@ public final class SelfTest {
 					}
 				}
 				if (s.equals("flow") && t > 2) { ScpMod.LOGGER.info("[selftest] finished the whole mission"); server.stop(false); }
-				if (tick > 20 * 60 * 25) { ScpMod.LOGGER.error("[selftest] FAILED: stuck in scene {}", s); server.stop(false); }
+				if (s.equals("s9") && t > 1 && t < 1.1) ScpMod.LOGGER.info("[selftest] the incident ran on into the escape");
+				if (tick > 20 * 60 * 32) { ScpMod.LOGGER.error("[selftest] FAILED: stuck in scene {}", s); server.stop(false); }
 			} catch (Throwable e) { ScpMod.LOGGER.error("[selftest] FAILED", e); server.stop(false); }
 		});
 	}
@@ -114,7 +115,79 @@ public final class SelfTest {
 		});
 	}
 
+	/**
+	 * The escape: seen at the rocks three times on purpose (each retry must have exactly one 096 and no soldiers),
+	 * then eyes down so it passes, the camera destroyed, S10 kept; then S10 again looking at it (looked). Finally the mission is
+	 * reset and every block the escape changed (flare light, camera) must be back as it was.
+	 */
+	private static void installEscape() {
+		final java.util.Map<net.minecraft.util.math.BlockPos, net.minecraft.block.BlockState> before = new java.util.HashMap<>();
+		final String[] stage = {"seen"};
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			tick++;
+			try {
+				var w = server.getOverworld();
+				if (tick == 100) {
+					fake = FakePlayer.get(w);
+					double[] wk = com.daver.scp.world.MountainHeight.HIDE_ROCKS[2];
+					int cx = (int) Math.floor(StageInfo.ox + wk[0]), cz = (int) Math.floor(StageInfo.oz + wk[1]);
+					w.getChunk(cx >> 4, cz >> 4);
+					int top = w.getTopY(net.minecraft.world.Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, cx, cz);
+					for (int dx = -5; dx <= 5; dx++) for (int dz = -4; dz <= 3; dz++) for (int dy = -3; dy <= 6; dy++) {
+						var bp = new net.minecraft.util.math.BlockPos(cx + dx, top + dy, cz + dz);
+						before.put(bp, w.getBlockState(bp));
+					}
+					MissionController.start(fake, "s9b");
+				}
+				if (fake == null || tick < 101) return;
+				String s = MissionController.scene();
+				if (!s.equals(lastScene)) { ScpMod.LOGGER.info("[selftest] scene {} at {} s (seen {} times)", s, tick / 20, Escape.fails); lastScene = s; sceneStart = tick; }
+				double t = (tick - sceneStart) / 20.0;
+				int n096 = 0, soldiers = 0;
+				for (var e : w.iterateEntities()) {
+					if (e instanceof com.daver.scp.entity.Scp096Entity) n096++;
+					else if (e instanceof com.daver.scp.entity.SoldierEntity) soldiers++;
+				}
+				if (n096 > 1) { ScpMod.LOGGER.error("[selftest] FAILED: {} copies of 096 in {}", n096, s); server.stop(false); return; }
+				if (s.equals("s9b") && tick - sceneStart == 20) {
+					ScpMod.LOGGER.info("[selftest] retry {}: soldiers {}", Escape.fails, soldiers);
+					if (soldiers != 0) { ScpMod.LOGGER.error("[selftest] FAILED: a retry must have no soldiers"); server.stop(false); return; }
+					var v = Escape.coverBeside(com.daver.scp.world.MountainHeight.HIDE_ROCKS[2]);   // hide at once (the gate would wait)
+					fake.refreshPositionAndAngles(v.x, v.y, v.z, fake.getYaw(), 0);
+				}
+				// where the fake player looks: at 096's face while it must be caught, otherwise at its boots
+				boolean stare = (stage[0].equals("seen") && Escape.fails < 3) || stage[0].equals("looked");
+				var scp = MissionController.scp;
+				if (stare && scp != null && !scp.isRemoved()) {
+					double dx = scp.getX() - fake.getX(), dy = scp.getY() + 2.15 - fake.getEyeY(), dz = scp.getZ() - fake.getZ();
+					fake.setYaw((float) Math.toDegrees(Math.atan2(-dx, dz)));
+					fake.setPitch((float) -Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz))));
+				} else if (!stare) { fake.setPitch(85f); }
+				Escape.testUseCamera();
+				if (s.equals("end") && stage[0].equals("seen")) {
+					ScpMod.LOGGER.info("[selftest] escape done after {} catches; S10 result {}", Escape.fails, Escape.result);
+					if (Escape.fails != 3 || !Escape.result.equals("kept")) { ScpMod.LOGGER.error("[selftest] FAILED: expected 3 catches and kept"); server.stop(false); return; }
+					stage[0] = "looked";
+					MissionController.start(fake, "s10");
+				} else if (s.equals("end") && stage[0].equals("looked")) {
+					ScpMod.LOGGER.info("[selftest] S10 looking at it: result {}", Escape.result);
+					if (!Escape.result.equals("looked")) { ScpMod.LOGGER.error("[selftest] FAILED: expected looked"); server.stop(false); return; }
+					stage[0] = "done";
+					MissionController.reset(fake);
+					int changed = 0;
+					for (var en : before.entrySet()) if (!w.getBlockState(en.getKey()).equals(en.getValue())) changed++;
+					ScpMod.LOGGER.info("[selftest] after reset: {} blocks differ around the hiding rock", changed);
+					if (changed > 0) ScpMod.LOGGER.error("[selftest] FAILED: the escape left blocks behind");
+					else ScpMod.LOGGER.info("[selftest] escape finished");
+					server.stop(false);
+				}
+				if (tick > 20 * 60 * 14) { ScpMod.LOGGER.error("[selftest] FAILED: stuck in scene {} (stage {})", s, stage[0]); server.stop(false); }
+			} catch (Throwable e) { ScpMod.LOGGER.error("[selftest] FAILED", e); server.stop(false); }
+		});
+	}
+
 	public static void install() {
+		if ("escape".equals(System.getProperty("scp.selftest"))) { installEscape(); return; }
 		if ("terrain".equals(System.getProperty("scp.selftest"))) { installTerrain(); return; }
 		if ("full".equals(System.getProperty("scp.selftest"))) { installFull(); return; }
 		if ("ahead".equals(System.getProperty("scp.selftest"))) { installAhead(); return; }

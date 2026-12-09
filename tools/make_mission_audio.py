@@ -27,13 +27,7 @@ def vocal(f0, dur, formants=((700,1),(1200,.6),(2600,.3)), vib=0.0, f1=None):
     sp = np.fft.rfft(x); fr = np.fft.rfftfreq(len(x),1/SR)
     g = sum(a*np.exp(-((fr-c)/180)**2) for c,a in formants)
     return np.fft.irfft(sp*(g+0.05), len(x))
-# rifle shot
-t = T(1.6); shot = (hp(N(len(t)),200)*np.exp(-t/0.05)*1.0 + lp(N(len(t)),300)*np.exp(-t/0.18)*1.4 + np.sin(2*np.pi*60*t)*np.exp(-t/0.12)); write("rifle_shot", norm(reverb(shot,1.4,0.35)))
-# reload: two metallic clicks
-t = T(0.9); x = np.zeros(len(t))
-for s in (0.1, 0.55):
-    i = int(s*SR); k = T(0.12); x[i:i+len(k)] += hp(N(len(k)),1500)*np.exp(-k/0.015) + np.sin(2*np.pi*1900*k)*np.exp(-k/0.02)*0.3
-write("reload", norm(x))
+# rifle_shot.ogg and reload.ogg now come from SCP: Secret Laboratory's E11 rifle (tools/cb_audio/apply_sl_guns.py), so they are not written here any more
 # sob: breathy, wavering, 4 s
 t = T(4.5); x = np.zeros(len(t))
 for s in (0.0, 1.5, 3.0):
@@ -49,7 +43,8 @@ t = T(1.4); g = vocal(110, 1.4, ((400,1),(900,.5)), f1=90) * (0.6+0.4*np.sin(2*n
 t = T(8.0); f = 330 + 520*np.linspace(0,1,len(t))**1.5; ph = 2*np.pi*np.cumsum(f*(1+0.02*np.sin(2*np.pi*7*t)))/SR
 s = sum(np.sin(ph*k)/k**0.8 for k in range(1,12)); s = np.tanh(3*s) + 0.5*hp(N(len(t)),2000)*np.linspace(0.1,1,len(t))
 sp = np.fft.rfft(s); fr = np.fft.rfftfreq(len(s),1/SR); s = np.fft.irfft(sp*(np.exp(-((fr-1400)/900)**2)+np.exp(-((fr-3200)/1200)**2)*0.7+0.1), len(s))
-s *= np.minimum(1, t/1.0)**2 * np.where(t>7.2, np.clip((8-t)/0.8,0,1), 1); write("scream", norm(reverb(s,2.0,0.3)))
+s *= np.minimum(1, t/1.0)**2 * np.where(t>7.2, np.clip((8-t)/0.8,0,1), 1)
+# scream.ogg now comes from SCP: Containment Breach (tools/cb_audio/apply_cb.py), so it is not written here any more
 # scrape: stone on stone
 t = T(1.8); sc = lp(hp(N(len(t)),500),2500)*(np.sin(np.pi*t/1.8)**2)*(0.6+0.4*np.sin(2*np.pi*14*t)); write("scrape", norm(sc,0.6))
 # short kill: thump + wet crack + cut

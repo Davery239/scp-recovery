@@ -1,7 +1,9 @@
 # Generates the detailed helicopter (GeckoLib / Bedrock geo model, pixel-art texture, rotor animation).
 # Units are 1/16 block, texture density 1 texel per unit (normal Minecraft pixel size). Front is -Z, up is +Y.
-# No rotated cubes are used: curves are made from stepped boxes, which suits the pixel look and avoids sign problems.
+# Most curves are stepped boxes. Round parts (tyres, hubs) are true octagons from four boxes turned 0 and 45 degrees, and the
+# windscreen is one slab tilted back (Create-style: geometric, faceted, never smooth).
 import json, os, random
+WS_SIGN = 1   # which way a positive x rotation tilts (checked with the preview)
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -12,8 +14,15 @@ rnd = random.Random(60)
 nrng = np.random.default_rng(60)
 
 P = {}          # name -> dict(bone, o=(x0,y0,z0), s=(sx,sy,sz), mat)
-def box(name, bone, x0, x1, y0, y1, z0, z1, mat="hull"):
-    P[name] = dict(bone=bone, o=(x0, y0, z0), s=(x1 - x0, y1 - y0, z1 - z0), mat=mat)
+def box(name, bone, x0, x1, y0, y1, z0, z1, mat="hull", rot=None, pivot=None):
+    P[name] = dict(bone=bone, o=(x0, y0, z0), s=(x1 - x0, y1 - y0, z1 - z0), mat=mat, rot=rot,
+                   pivot=pivot or ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
+def octx(name, bone, x0, x1, yc, zc, W, mat):
+    """An 8-sided wheel/hub turning on the x axis: four boxes, W across the flats and 0.414 W thick, at 0 and 45 degrees."""
+    t = W * 0.4142
+    for k, (h, d, ang) in enumerate(((W, t, 0), (t, W, 0), (W, t, 45), (t, W, 45))):
+        box(f"{name}_{k}", bone, x0, x1, yc - h / 2, yc + h / 2, zc - d / 2, zc + d / 2, mat,
+            rot=(ang, 0, 0) if ang else None, pivot=((x0 + x1) / 2, yc, zc))
 def rbox(name, bone, x0, x1, y0, y1, z0, z1, s, mat="hull", zin=0.3):
     """Rounded box from three stepped boxes (an octagon-ish cross-section)."""
     box(name + "_a", bone, x0, x1, y0 + 2 * s, y1 - 2 * s, z0, z1, mat)
@@ -22,9 +31,17 @@ def rbox(name, bone, x0, x1, y0, y1, z0, z1, s, mat="hull", zin=0.3):
 
 # ---------------- fuselage ----------------
 rbox("cabin", "body", -22, 22, 20, 60, -28, 42, 4)
-rbox("nose1", "body", -19, 19, 22, 58, -52, -28, 3.5)
-rbox("nose2", "body", -14, 14, 26, 54, -64, -52, 3)
-rbox("nose3", "body", -9, 9, 30, 48, -70, -64, 2.5, "hull")
+rbox("nose1", "body", -19, 19, 22, 44, -52, -28, 3.5)
+rbox("nose2", "body", -15, 15, 24, 40, -62, -52, 3)
+rbox("nose3", "body", -10, 10, 26, 37, -67, -62, 2.5, "hull")
+# windscreen: a thick slab tilted back 32 degrees, its top face running from the cabin roof (z -28, y 60) down to the nose
+# (z -60, y 40); its lower half is buried in the nose, its sides are the canopy's side windows
+import math
+_A, _B, _T = (-28.0, 60.0), (-60.0, 40.0), 12.0
+_L = math.hypot(_A[0] - _B[0], _A[1] - _B[1]); _th = math.degrees(math.atan2(_A[1] - _B[1], _A[0] - _B[0]))
+_nz, _ny = -(_A[1] - _B[1]) / _L, (_A[0] - _B[0]) / _L       # the top face's outward normal (up and forward)
+_cz, _cy = (_A[0] + _B[0]) / 2 - _nz * _T / 2, (_A[1] + _B[1]) / 2 - _ny * _T / 2
+box("wscreen", "body", -17, 17, _cy - _T / 2, _cy + _T / 2, _cz - _L / 2, _cz + _L / 2, "glassframe", rot=(WS_SIGN * _th, 0, 0))
 # roof deck, engines, exhausts
 rbox("deck", "body", -17, 17, 60, 68, -4, 38, 2)
 rbox("eng_l", "body", -15, -4, 66, 78, 0, 34, 2.5, "metal")
@@ -63,15 +80,15 @@ box("trb_v", "tailrotor", 4.5, 6, 82, 115, 115, 118, "blade")
 box("trb_h", "tailrotor", 4.5, 6, 98.5, 100.5, 100, 133, "blade")
 # tail wheel
 box("tw_strut", "body", -1.5, 1.5, 22, 50, 94, 97, "metal")
-box("tw_a", "body", -2.5, 2.5, 12, 22, 92, 99, "rubber")
-box("tw_b", "body", -2.5, 2.5, 14, 20, 90.5, 100.5, "rubber")
+octx("tw", "body", -2.5, 2.5, 17, 95.5, 10, "rubber")
+octx("tw_hub", "body", -2.9, 2.9, 17, 95.5, 4, "metal")
 # ---------------- main landing gear ----------------
 for sx, tag in ((-1, "l"), (1, "r")):
     xs = 24 * sx
     box("gear_up_" + tag, "body", xs - 2, xs + 2, 34, 46, 10, 15, "metal")
     box("gear_low_" + tag, "body", xs - 1.5, xs + 1.5, 14, 34, 11, 14, "metal")
-    box("wheel_a_" + tag, "body", xs - 3, xs + 3, 0, 14, 7, 18, "rubber")
-    box("wheel_b_" + tag, "body", xs - 3, xs + 3, 2, 12, 5, 20, "rubber")
+    octx("wheel_" + tag, "body", xs - 3, xs + 3, 7, 12.5, 14, "rubber")
+    octx("whub_" + tag, "body", xs - 3.4, xs + 3.4, 7, 12.5, 6, "metal")
     box("axle_" + tag, "body", xs - 3.5 if sx > 0 else xs + 3, xs - 3 if sx > 0 else xs + 3.5, 5, 9, 11, 14, "dark")
     box("brace_" + tag, "body", xs * 0.85 - 1, xs * 0.85 + 1, 22, 40, 20, 22.5, "metal")
 # ---------------- stub wings, tanks, lights, antennas, details ----------------
@@ -118,7 +135,9 @@ for b, (par, piv) in PIV.items():
         uvd = {}
         for k, (fx, fy, fw, fh) in faces(n).items():
             uvd[k] = {"uv": [fx, fy + fh if k == "down" else fy], "uv_size": [fw, -fh if k == "down" else fh]}
-        cubes.append({"origin": list(p["o"]), "size": list(p["s"]), "uv": uvd})
+        c = {"origin": list(p["o"]), "size": list(p["s"]), "uv": uvd}
+        if p.get("rot"): c["pivot"] = list(p["pivot"]); c["rotation"] = list(p["rot"])
+        cubes.append(c)
     if cubes: bd["cubes"] = cubes
     bones.append(bd)
 geo = {"format_version": "1.12.0", "minecraft:geometry": [{"description": {
@@ -128,7 +147,7 @@ geo = {"format_version": "1.12.0", "minecraft:geometry": [{"description": {
 # ---------------- texture ----------------
 img = Image.new("RGBA", (TW, TH), (0, 0, 0, 0))
 OLIVE = (66, 74, 58); OLIVE2 = (52, 60, 47); DARKG = (40, 47, 38)
-MAT = {"hull": OLIVE, "metal": (96, 100, 100), "dark": (30, 32, 34), "rubber": (24, 24, 25), "blade": (30, 31, 34),
+MAT = {"glassframe": DARKG, "hull": OLIVE, "metal": (96, 100, 100), "dark": (30, 32, 34), "rubber": (24, 24, 25), "blade": (30, 31, 34),
        "tank": (82, 88, 78), "glass": (24, 34, 44), "light_r": (200, 30, 30), "light_g": (30, 190, 70), "light_w": (226, 226, 215)}
 SHADE = {"up": 1.15, "north": 1.0, "east": 0.88, "west": 0.88, "south": 0.84, "down": 0.55}
 FONT = ImageFont.load_default()
@@ -175,14 +194,14 @@ def decal(n, k, im, W, H):
         d.rectangle([u + 4, 7, u + 18, H - 9], fill=(24, 36, 48, 255), outline=(14, 16, 15, 255)); line(d, (u + 6, 8), (u + 14, H - 11), (86, 108, 128, 255))
         d.rectangle([u + 18, H // 2 - 1, u + 21, H // 2 + 1], fill=(120, 124, 118, 255))        # handle
         line(d, (front_u(k, W, 2, 0), H - 4), (front_u(k, W, 2, 0) + (60 if k == "west" else -60), H - 4), (30, 34, 30, 255))   # door rail
-    if n == "nose1_a" and k in ("east", "west"):
-        u = front_u(k, W, 3, 18); d.rectangle([u, 4, u + 18, H - 5], fill=(24, 36, 48, 255), outline=(14, 16, 15, 255)); line(d, (u + 2, 5), (u + 13, H - 6), (96, 118, 138, 255))
-    if n in ("nose1_b", "nose1_c", "nose2_c", "nose2_b") and k == "north":
-        d.rectangle([2, 3, W - 3, H - 4], fill=(22, 32, 42, 255), outline=(12, 14, 14, 255))                    # windshield
-        line(d, (4, 4), (W // 2, H - 5), (90, 112, 132, 255)); line(d, (W // 2, 4), (W - 6, H - 8), (70, 92, 112, 255))
-        line(d, (W // 2, 3), (W // 2, H - 4), (12, 14, 14, 255))
-    if n in ("nose1_c", "nose2_c", "nose2_b", "nose1_b") and k == "up":                                          # cockpit glass seen from above and front
-        d.rectangle([1, 1, W - 2, H - 2], fill=(22, 32, 42, 255), outline=(12, 14, 14, 255)); line(d, (3, 2), (W // 2, H - 3), (96, 118, 138, 255))
+    # (the cockpit glass is on the tilted windscreen slab now, not on the nose blocks)
+    if n == "wscreen" and k == "up":
+        d.rectangle([0, 0, W - 1, H - 1], fill=DARKG + (255,))
+        for x0, x1 in ((2, W // 2 - 2), (W // 2 + 1, W - 3)):
+            d.rectangle([x0, 2, x1, H - 3], fill=(22, 32, 42, 255)); line(d, (x0 + 2, 3), (x0 + 7, H - 4), (96, 118, 138, 255))
+    if n == "wscreen" and k in ("east", "west"):
+        d.rectangle([0, 0, W - 1, H - 1], fill=OLIVE + (255,))
+        d.rectangle([3, 1, W - 5, max(2, H // 2 - 1)], fill=(22, 32, 42, 255), outline=(14, 16, 15, 255))
     if n == "nose3_c" and k == "north": d.rectangle([W // 2 - 2, H // 2 - 1, W // 2 + 2, H // 2 + 1], fill=(18, 20, 22, 255))
     if n.startswith("eng_") and k in ("east", "west", "up"):
         for x in range(3, W, 6): line(d, (x, 0), (x, H - 1), (60, 62, 62, 255))

@@ -5,7 +5,8 @@
   "TOMMO": "A young American man in his twenties with an ordinary mid-low male speaking voice, relaxed in the chest, quick and cheeky. A born joker. Not high-pitched.",
   "DANA": "A young American woman of about twenty with a light, soft voice, earnest and a little nervous.",
   "WALKER": "An American man of fifty with a low, rough, gravelly voice, worn down by years in the field. Quiet and tired.",
-  "FOUR": "A young American man of about twenty-two with a plain, steady, slightly reserved voice. The new recruit."
+  "FOUR": "A young American man of about twenty-two with a plain, steady, slightly reserved voice. The new recruit.",
+  "OFFICER": "A British woman in her forties, a Foundation communications officer at a distant command post. A clear, level, clipped professional voice."
  },
  "sample": "We keep the line open and we keep it short. Nobody wanders off. Eyes on the person in front of you. If you are cold, say so.",
  "lines": {
@@ -157,7 +158,7 @@
   },
   "DANA|It sounds like a person.": {
    "say": "It sounds like a person.",
-   "feel": "A hushed, frightened murmur on the radio, almost to herself. Soft and shaky.",
+   "feel": "A hushed, frightened murmur on the radio, almost to herself. Soft and shaky, spoken low in her ordinary lower register. Never high or squeaky.",
    "level": -20
   },
   "TOMMO|Captain. Something in the snow. Black. Plastic.": {
@@ -217,12 +218,12 @@
   },
   "CAPTAIN|Reed, run! Get away from—": {
    "say": "Reed, run! Get away from it!",
-   "feel": "Shouting a desperate order over the radio, strained, deep voice. Fast.",
+   "feel": "Shouting a desperate order over the radio, strained, in his deep low chest voice. A loud low bark, never high-pitched. Fast.",
    "level": -15
   },
   "TOMMO|Four! Sarge! Help me! I'm coming up! I'm coming to you!": {
    "say": "Four! Sarge! Help me! I'm coming up! I'm coming to you!",
-   "feel": "Running uphill and panicking, shouting breathlessly into the radio, desperate. Still his own mid-low voice, shouting, not shrieking.",
+   "feel": "Running uphill and panicking, shouting breathlessly into the radio, desperate. Loud, ragged and out of breath, in his own mid-low chest voice: a hoarse shout, never a high shriek.",
    "level": -15
   },
   "WALKER|No. No, Reed, not this way—": {
@@ -239,6 +240,81 @@
    "say": "Run.",
    "feel": "One word, low, hard and urgent. Not shouted. A command.",
    "level": -17
+  },
+  "TOMMO|Oh fuck. Fuck, fuck, fuck—": {
+   "say": "Oh fuck. Fuck, fuck, fuck...",
+   "feel": "Sheer panic, breathless, the instant he realises the creature has seen his face. Fast, rising, terrified, almost a whimper at the end.",
+   "level": -16
+  },
+  "WALKER|Here. Take it. Do not ask. Downhill! Do not look back!": {
+   "say": "Here. Take it. Do not ask. Downhill. Do not look back.",
+   "feel": "Low, hard and urgent, not shouted: commands spoken close to someone's face, fast, out of breath. Rough gravelly voice, deep in the chest.",
+   "level": -16
+  },
+  "TOMMO|Where are you? Where did you go? Sarge!": {
+   "say": "Where are you? Where did you go? Sarge!",
+   "feel": "Panicked and breathless while running, but his voice stays low and hoarse in the chest, a rough loud whisper-shout. Never a high shriek.",
+   "level": -16
+  },
+  "WALKER|Reed, go down the valley! Away from us!": {
+   "say": "Reed, go down the valley! Away from us!",
+   "feel": "A low, hoarse bark into the radio from deep in the chest. Hard and desperate but never high or strained. Gravelly.",
+   "level": -16
+  },
+  "TOMMO|Fuck— I can hear it, I can hear it behind me—": {
+   "say": "Fuck... I can hear it, I can hear it behind me...",
+   "feel": "Running and sobbing with fear, breathless, words tumbling out, close to breaking.",
+   "level": -16
+  },
+  "OFFICER|Nine Alpha, Control. Report status.": {
+   "say": "Nine Alpha, Control. Report status.",
+   "feel": "Calm, flat radio procedure from far away, unaware of what is happening.",
+   "level": -19
+  },
+  "WALKER|Status is we are dying, Control.": {
+   "say": "Status is we are dying, Control.",
+   "feel": "Dead calm and dry, almost tired. Deadpan. Not shouted. A man who has accepted it.",
+   "level": -18
+  },
+  "WALKER|Hale. Keep going. I will slow it down.": {
+   "say": "Hale. Keep going. I will slow it down.",
+   "feel": "Quiet, steady and resolved, breathing hard. A sergeant making his last decision.",
+   "level": -18
+  },
+  "WALKER|Bullets do nothing. But they make noise. Noise is something.": {
+   "say": "Bullets do nothing. But they make noise... Noise is something.",
+   "feel": "Grim, half to himself between gunshots, a dry tired logic. Gravelly and low.",
+   "level": -18
+  },
+  "WALKER|The photo. Her name's Emily. Hold on to it.": {
+   "say": "The photo. Her name's Emily. Hold on to it.",
+   "feel": "Soft and low, the only gentle line he has. A father talking about his daughter. Holding back emotion.",
+   "level": -19
+  },
+  "WALKER|Boots, Hale. Whatever you hear. Look at your boots.": {
+   "say": "Boots, Hale. Whatever you hear. Look at your boots.",
+   "feel": "Low, slow, firm and fatherly, last advice. Breathing heavily.",
+   "level": -18
+  },
+  "TOMMO|I'm in the trees. I'm in the trees, I don't know where I am—": {
+   "say": "I'm in the trees. I'm in the trees, I don't know where I am...",
+   "feel": "Lost and terrified, whispering fast, out of breath, hiding.",
+   "level": -17
+  },
+  "TOMMO|Please. Please, I didn't mean to, I just wanted to—": {
+   "say": "Please. Please, I didn't mean to, I just wanted to...",
+   "feel": "Begging, crying, broken, very quiet. Cut off mid-sentence.",
+   "level": -17
+  },
+  "OFFICER|Nine Alpha, Control. Any station, respond.": {
+   "say": "Nine Alpha, Control. Any station, respond.",
+   "feel": "Level but with a first edge of concern, radio procedure.",
+   "level": -19
+  },
+  "OFFICER|Nine Alpha. Respond.": {
+   "say": "Nine Alpha... Respond.",
+   "feel": "Quiet, a pause in the middle, the professional calm starting to give.",
+   "level": -19
   }
  },
  "tags": {
@@ -265,6 +341,10 @@
   "FOUR": [
    90,
    165
+  ],
+  "OFFICER": [
+   150,
+   260
   ]
  },
  "_pitch_to": "Optional per line: if no take came out inside the character's pitch range, the chosen take is lowered to this pitch (Hz), keeping the voice's character and timing."

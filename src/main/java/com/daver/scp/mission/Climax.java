@@ -22,7 +22,7 @@ import org.joml.Vector3f;
 import static com.daver.scp.mission.MissionController.*;
 
 /**
- * Mission 1, the climax (Phase 4): S6 overwatch, S7 the turn, S8 the incident, then the bridge to the title until the escape exists.
+ * Mission 1, the climax (Phase 4): S6 overwatch, S7 the turn, S8 the incident, which runs straight on into the escape (Escape.s9).
  * S6 and S7 run on the talk clock (the overwatch has an answer to wait for); S8 runs on a fixed clock, because the filmed shots
  * (client/cinematic/MissionScenes.incident) are timed to it. Positions are local (east, south) from the stage origin, like MissionController.
  */
@@ -37,8 +37,10 @@ final class Climax {
 	/** The incident's length: the filmed shots and the lines are both timed to this clock. */
 	static final double INCIDENT = 40.3;
 
-	private static final SoundEvent SOB = SoundEvent.of(new Identifier("scp_recovery", "sob_low"));
-	private static final SoundEvent SOB_HIGH = SoundEvent.of(new Identifier("scp_recovery", "sob"));
+	/** 096 crying ("Man Crying and Whimmering" by qubodup, Freesound, CC BY 4.0, which SCP: Containment Breach also used): a 44 s loop, restarted as it ends and stopped at once when the crying stops. */
+	private static final Identifier CRY_ID = new Identifier("scp_recovery", "cry_loop");
+	private static final SoundEvent CRY = SoundEvent.of(CRY_ID);
+	private static final long CRY_TICKS = 880;   // 44 s
 	private static final SoundEvent THUD = SoundEvent.of(new Identifier("scp_recovery", "boom"));
 
 	private static DisplayEntity.ItemDisplayEntity camera = null;
@@ -51,6 +53,7 @@ final class Climax {
 
 	/** Puts everything the climax added back (camera prop, the light at Tommo's face) and forgets its state. */
 	static void clear() {
+		if (sobbing) stopCrying();
 		if (camera != null && !camera.isRemoved()) camera.discard();
 		camera = null; held = lit = sobbing = chasing = tommoRuns = false; calm = false; runFrom = null;
 		unglow();
@@ -99,7 +102,7 @@ final class Climax {
 		else if (t.startsWith("Captain. Something in the snow")) goTo(tommo, CAMERA_SPOT[0] - 0.9, CAMERA_SPOT[1] - 0.9, 0.7);
 		else if (t.startsWith("It's a camera")) held = true;
 		else if (t.startsWith("[a tiny blue glow")) switchOn();
-		else if (t.startsWith("[the crying stops")) sobbing = false;
+		else if (t.startsWith("[the crying stops")) stopCrying();
 		else if (t.startsWith("[the wind stops")) { calm = true; ui("calm", "", 1, 0); }
 	}
 
@@ -113,7 +116,7 @@ final class Climax {
 		ui("nv", "", 0, 0);
 		ui("obj", "", 0, 0);
 		unglow();   // Tommo will run: the screen still glows in his hand, but the light stays behind
-		sobbing = false;
+		stopCrying();
 		if (scp == null) sittingScp();
 		at(0.2, () -> scp.setScpState(3));                                       // it rises
 		at(1.0, () -> { snd("scream", 1.4f, 1.0f); scp.setScpState(4); ui("kick", "", 20, 0); });
@@ -125,7 +128,7 @@ final class Climax {
 		at(21.8, () -> throwBack(captain));                                      // thrown into the rocks, alive
 		at(23.2, () -> { chasing = true; scp.setScpState(2); });
 		at(30.5, () -> { stopped.add(walker); if (walker != null) walker.setPose2(0); });   // Walker stops shooting: it is coming this way
-		at(INCIDENT, () -> { firing = false; ending(); });
+		at(INCIDENT, () -> { firing = false; Escape.s9(); });
 	}
 
 	/** Tommo scrambles uphill towards the player and reaches the slope just below the rock at about 34 s, with it a few strides behind. */
@@ -242,8 +245,8 @@ final class Climax {
 			world.spawnParticles(new DustParticleEffect(new Vector3f(0.45f, 0.75f, 1f), 0.7f), c.x, c.y + 0.15, c.z, 1, 0.08, 0.06, 0.08, 0);
 		}
 		if (sobbing && scp != null && now >= nextSob) {
-			world.playSound(null, scp.getX(), scp.getY() + 1.2, scp.getZ(), world.random.nextInt(3) == 0 ? SOB_HIGH : SOB, SoundCategory.HOSTILE, 3.2f, 0.92f + world.random.nextFloat() * 0.12f);
-			nextSob = now + 88;   // the sound is 4.5 s long: a breath between sobs
+			world.playSound(null, scp.getX(), scp.getY() + 1.2, scp.getZ(), CRY, SoundCategory.HOSTILE, 3.2f, 1.0f);
+			nextSob = now + CRY_TICKS;
 		}
 		if (tommoRuns && tommo != null && !tommo.isRemoved() && runFrom != null) runTommo();
 		if (chasing && scp != null && tommo != null && !tommo.isRemoved()) {
@@ -307,7 +310,7 @@ final class Climax {
 		held = true;
 		sobbing = true; nextSob = now;
 		ui("nv", "", 1, 0);
-		if (screenOn) { switchOn(); sobbing = false; calm = true; ui("calm", "", 1, 0); }
+		if (screenOn) { switchOn(); stopCrying(); calm = true; ui("calm", "", 1, 0); }
 	}
 
 	/** The hikers' camera, face down in the snow near the hut. */
@@ -337,12 +340,18 @@ final class Climax {
 		}
 	}
 
+	/** The crying stops mid-sob, not at the end of the loop: the player is told to stop that sound. */
+	private static void stopCrying() {
+		sobbing = false;
+		if (player != null && !player.isRemoved()) player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.StopSoundS2CPacket(CRY_ID, SoundCategory.HOSTILE));
+	}
+
 	private static void unglow() {
 		if (glowAt != null && world != null && world.getBlockState(glowAt).isOf(Blocks.LIGHT)) world.setBlockState(glowAt, glowWas, 3);
 		glowAt = null; glowWas = null;
 	}
 
-	private static DisplayEntity.ItemDisplayEntity cameraEntity(boolean on) {
+	static DisplayEntity.ItemDisplayEntity cameraEntity(boolean on) {
 		DisplayEntity.ItemDisplayEntity e = EntityType.ITEM_DISPLAY.create(world);
 		NbtCompound n = new NbtCompound();
 		n.put("item", new ItemStack(on ? ModItems.HIKERS_CAMERA_ON : ModItems.HIKERS_CAMERA).writeNbt(new NbtCompound()));

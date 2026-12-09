@@ -108,7 +108,7 @@ public final class Opening {
 		// ---------------- document header and credits
 		s.header(6.5, 11.5, "ARCHIVED AUDIO. PLANNING SESSION. SITE-██. ██/██/████.");
 		s.credit(8.0, 12.5, "A DaVeR PRODUCTION");
-		s.credit(14.0, 20.0, "Based on SCP-096 by Dr Dark and the SCP Wiki (CC BY-SA 3.0)");
+		s.credit(14.0, 20.0, "Based on SCP-096 by Dr Dan and the SCP Wiki (CC BY-SA 3.0)");
 		s.credit(36.0, 41.0, "Recovery team: ZULU 9-A");
 
 		// ---------------- the old planning recording (subtitles only, our wording)

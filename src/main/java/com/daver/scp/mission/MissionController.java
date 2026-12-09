@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 
 /**
- * Runs Mission 1 on the server: scenes S0 to S5 here, the climax S6 to S8 in Climax, then the ending (end, title, flow).
+ * Runs Mission 1 on the server: scenes S0 to S5 here, the climax S6 to S8 in Climax, the escape S9 and S10 in Escape, then the ending (end, title, flow).
  * Every scene sets up its world and schedules timed steps; changing scene cancels the old scene's steps.
  * Positions are "local" (east, south) from the stage origin, which is the landing clearing.
  */
@@ -61,8 +61,6 @@ public final class MissionController {
 	static final java.util.Set<SoldierEntity> stopped = new java.util.HashSet<>();
 	private static final List<ArmorStandEntity> seats = new ArrayList<>();
 	private static ArmorStandEntity playerSeat = null;
-	private static boolean lookHeld = false;
-	private static int lookTicks = 0;
 	private static int targetsHit = 0;
 	private static BlockPos cabin = null;
 
@@ -145,6 +143,9 @@ public final class MissionController {
 			case "s6" -> { world.setTimeOfDay(11900); teleportLocal(p, Climax.OVERWATCH[0], Climax.OVERWATCH[1]); spawnSquad(91, -13); giveRifle(); Climax.s6(); }
 			case "s7" -> { teleportLocal(p, Climax.OVERWATCH[0], Climax.OVERWATCH[1]); spawnSquad(91, -13); giveRifle(); Climax.atHut(false); Climax.s7(); }
 			case "s8" -> { teleportLocal(p, Climax.OVERWATCH[0], Climax.OVERWATCH[1]); spawnSquad(91, -13); giveRifle(); Climax.atHut(true); Climax.s8(); }
+			case "s9" -> { world.setTimeOfDay(12600); teleportLocal(p, Climax.OVERWATCH[0], Climax.OVERWATCH[1]); forceChunks(true); spawnSquad(91, -13); giveRifle(); Escape.s9(); }
+			case "s9b" -> { world.setTimeOfDay(12600); giveRifle(); Escape.s9b(); }
+			case "s10" -> { world.setTimeOfDay(12600); forceChunks(true); giveRifle(); Escape.atRocks(); Escape.result = ""; Escape.s10(); }
 			case "end" -> ending();
 			case "title" -> titleScene();
 			case "flow" -> flowScene();
@@ -166,7 +167,6 @@ public final class MissionController {
 	public static void onInput(ServerPlayerEntity p, String kind, int v) {
 		if (!active) return;
 		switch (kind) {
-			case "look" -> lookHeld = v != 0;
 			case "choice" -> { if (pendingChoice != 0) chosen = v; }
 			case "cine_done" -> cineDone = true;
 			default -> { }
@@ -184,7 +184,8 @@ public final class MissionController {
 
 	/** Right-clicking the soldier of an errand completes it (see the "use" action). */
 	public static void onUse(net.minecraft.entity.player.PlayerEntity p, Entity e) {
-		if (active && p == player && e != null && e == useTarget) completeUse();
+		if (!active || p != player || e == null) return;
+		if (e == useTarget) completeUse(); else Escape.onUse(e);
 	}
 
 	public static String scene() { return scene; }
@@ -214,7 +215,6 @@ public final class MissionController {
 			if (w.gen != gen) { waits.remove(i--); continue; }
 			if (w.cond.getAsBoolean() || now >= w.deadline) { waits.remove(i--); w.run.run(); }
 		}
-		if (lookHeld) lookTicks++;
 		if (scene.equals("s1") && playerSeat != null && !playerSeat.isRemoved() && !player.hasVehicle() && now % 10 == 0) player.startRiding(playerSeat, true);
 		// choice timer
 		if (pendingChoice != 0 && (chosen > 0 || now >= choiceEnd)) {
@@ -229,6 +229,7 @@ public final class MissionController {
 		driveScp();
 		followSquad();
 		Climax.tick();
+		Escape.tick();
 		if (now % 4 == 0 && !scene.equals("s0") && !scene.equals("s1") && !Climax.calm) {
 			// light snow drifting through the air around the player
 			world.spawnParticles(net.minecraft.particle.ParticleTypes.SNOWFLAKE, player.getX(), player.getY() + 5, player.getZ(), 10, 12, 4, 12, 0.01);
@@ -264,6 +265,7 @@ public final class MissionController {
 			default -> ui(d.get("k").getAsString(), d.get("text").getAsString(), d.get("a").getAsInt(), d.get("b").getAsInt());
 		}
 		if (scene.equals("s6") || scene.equals("s7")) Climax.onLine(l);
+		else if (scene.startsWith("s9") || scene.startsWith("s10")) Escape.onLine(l);
 	}
 
 	/** The length of a line's voice, or 0 when nobody speaks it aloud. */
@@ -274,8 +276,11 @@ public final class MissionController {
 	}
 
 	/** A scene's conversation on the talk clock (it waits for the squad on walking scenes and for choices, errands and drills). */
-	static void converse(String sceneId, boolean walking, double tail, Runnable after) {
-		talk = new Talk(SceneScript.lines(sceneId), HOST, walking, tail, () -> { talk = null; after.run(); });
+	static void converse(String sceneId, boolean walking, double tail, Runnable after) { converse(SceneScript.lines(sceneId), walking, tail, after); }
+
+	/** The same with a list of lines made here (the escape's retry plays only the part of S9 after the checkpoint). */
+	static void converse(List<SceneScript.Line> lines, boolean walking, double tail, Runnable after) {
+		talk = new Talk(lines, HOST, walking, tail, () -> { talk = null; after.run(); });
 	}
 
 	private static final Talk.Host HOST = new Talk.Host() {
@@ -302,6 +307,7 @@ public final class MissionController {
 				}
 				case "use" -> {
 					String id = d.get("id").getAsString();
+					if (id.equals("camera")) { Escape.useCamera(done); return; }
 					useTarget = id.equals("strap") ? dana : tommo;
 					useDone = done;
 					hint(id.equals("strap") ? "RIGHT-CLICK DANA TO FREE THE STRAP" : "RIGHT-CLICK TOMMO TO TAKE THE THERMOS", 25);
@@ -309,6 +315,7 @@ public final class MissionController {
 					at(25, () -> { if (useDone == mine) completeUse(); });   // never leave the player stuck
 				}
 				case "gate" -> {
+					if (d.has("id") && d.get("id").getAsString().equals("rocks")) { Escape.rocksGate(done); return; }
 					Vec3d ridge = loc(93, -13);
 					ui("obj", "Reach the ridge.", 0, 0);
 					waitFor(() -> player.squaredDistanceTo(ridge) < 8 * 8, 900, () -> { atRidge(); done.run(); });
@@ -340,7 +347,7 @@ public final class MissionController {
 	}
 
 	static void newScene(String name) {
-		com.daver.scp.ScpMod.LOGGER.info("[mission] scene {}", name); gen++; firing = false; stopped.clear(); scene = name; squadFollow = false; scpGoal = null; lookTicks = 0;
+		com.daver.scp.ScpMod.LOGGER.info("[mission] scene {}", name); gen++; firing = false; stopped.clear(); scene = name; squadFollow = false; scpGoal = null;
 		talk = null; useTarget = null; useDone = null; slow(false);
 		if (pendingChoice != 0) { pendingChoice = 0; choiceDone = null; ui("choice", "", 0, 0); }
 	}
@@ -359,6 +366,11 @@ public final class MissionController {
 	private static void choice(String prompt, String opts, int def, double secs, java.util.function.IntConsumer cb) {
 		pendingChoice = 1; chosen = -1; choiceDefault = def; choiceDone = cb; choiceEnd = now + Math.round(secs * 20);
 		ui("choice", prompt + "|" + opts, def, (int) (secs * 20));
+	}
+
+	/** Test only (ModelShow): the world, the player and the map offset, without starting a scene. */
+	static void stageForTest(ServerPlayerEntity p) {
+		world = p.getServerWorld(); player = p; ox = StageInfo.ox; oz = StageInfo.oz;
 	}
 
 	static Vec3d loc(double lx, double lz) {
@@ -409,7 +421,7 @@ public final class MissionController {
 		} catch (Exception ignored) { }
 	}
 
-	private static List<Entity> allEntities() {
+	static List<Entity> allEntities() {
 		List<Entity> l = new ArrayList<>();
 		for (Entity e : world.iterateEntities()) l.add(e);
 		return l;
@@ -425,13 +437,14 @@ public final class MissionController {
 		}
 		restore(rangePosts); restore(props);
 		Climax.clear();
+		Escape.clear();
 		talk = null; useTarget = null; useDone = null;
 		if (player != null) slow(false);
 		if (player != null && player.hasVehicle()) player.stopRiding();
 		playerSeat = null;
 		seats.clear(); tasks.clear(); waits.clear();
 		captain = walker = tommo = dana = null; scp = null;
-		pendingChoice = 0; lookHeld = false; scpGoal = null; squadFollow = false; gen++;
+		pendingChoice = 0; scpGoal = null; squadFollow = false; gen++;
 	}
 
 	/** An invisible seat. A rider is drawn facing the way the seat faces, so it is turned to the seat's yaw. */
@@ -864,10 +877,11 @@ public final class MissionController {
 
 	// ------------------------------------------------------------------ the end of the recording so far: interrupted, title, flowchart
 
-	/** Until the escape (Phase 5) exists, the tape cuts out after "Run.": recording interrupted, the title, then the flowchart. */
+	/** After the return (S10), until the endings exist (Phase 6): recording interrupted, the title, then the flowchart. */
 	static void ending() {
 		newScene("end");
-		Climax.clear();   // the chase stops under the black screen; Phase 5 will take over from this moment
+		Climax.clear();
+		Escape.endScene();
 		fade(100, 0);
 		ui("cine", "interrupted", 0, 0);
 		ui("cine", "title", 0, 0);

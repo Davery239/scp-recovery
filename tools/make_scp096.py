@@ -1,65 +1,114 @@
 # Generates the SCP-096 model (GeckoLib / Bedrock geo) and its textures. Run: python make_scp096.py
-import json, random, os, sys
+# Style: geometric and faceted (the Create look), never realistic. Proportions from SCP:CB's 096 (studied, not copied):
+# 2.4 blocks tall, a small long skull with a big hanging jaw, a narrow ribcage and waist, long thin legs with knobbly
+# knees, and arms that hang to the shins with long fingers. The bones and joints match make_scp096_anims.py.
+# Units are 1/16 block; sizes are multiples of 0.5 so every face is a whole number of texels (2 texels per unit).
+import json, random, os, sys, subprocess
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "..", "src", "main", "resources", "assets", "scp_recovery")
-OUT_PREVIEW = sys.argv[1] if len(sys.argv) > 1 else HERE
-S = 2          # texels per model unit
-TW = TH = 256
+S = 2
+TW = TH = 512
 rnd = random.Random(96)
 
-# name: (bone, size(x,y,z), origin(min corner))
-P = {}
-def part(name, bone, size, origin): P[name] = dict(bone=bone, size=size, origin=origin)
+P = {}   # name -> bone, lo, hi, tone, rot (x,y,z degrees about the box centre or pivot), face (part of the face, for censoring)
+def B(name, bone, lo, hi, tone="skin", rot=None, pivot=None, face=False):
+    P[name] = dict(bone=bone, lo=lo, hi=hi, tone=tone, rot=rot, pivot=pivot, face=face)
 
-# torso
-part("pelvis", "pelvis", (6, 3, 3.5), (-3, 18, -1.75))
-part("abdomen", "abdomen", (5, 4, 3), (-2.5, 21, -1.5))
-part("chest", "chest", (6, 5, 3.5), (-3, 25, -1.75))
-part("neck", "neck", (2, 2, 2), (-1, 30, -1))
-part("head", "head", (5, 4, 5), (-2.5, 34, -2.5))
-part("jaw", "jaw", (4, 2, 4.5), (-2, 32, -2.5))
-# legs & arms (R = -x, L = +x, like vanilla Bedrock)
+# ------------------------------------------------------------------ torso
+B("hips", "pelvis", (-2.75, 18, -1.5), (2.75, 20.5, 1.5))
+B("crest_r", "pelvis", (-3.0, 19.5, -1.0), (-2.0, 21.0, 0.5), "bone", rot=(0, 0, -20))
+B("crest_l", "pelvis", (2.0, 19.5, -1.0), (3.0, 21.0, 0.5), "bone", rot=(0, 0, 20))
+B("waist", "abdomen", (-2.0, 20.5, -1.0), (2.0, 25.5, 1.0), "sunken")
+B("spine_low", "abdomen", (-0.5, 20.5, 1.0), (0.5, 25.5, 1.5), "bone")
+B("ribcage", "chest", (-2.75, 25, -1.5), (2.75, 30, 1.5))
+B("ribcage_top", "chest", (-3.25, 28, -1.25), (3.25, 30.5, 1.25))
+for i, y in enumerate((25.5, 26.5, 27.5)):   # rib rows standing proud of the chest, front and sides
+    B(f"rib_{i}", "chest", (-3.0 + 0.25 * (2 - i), y, -2.0), (3.0 - 0.25 * (2 - i), y + 0.5, 1.0), "bone")
+B("sternum", "chest", (-0.5, 25.5, -2.0), (0.5, 30, -1.5), "bone")
+B("collar_r", "chest", (-3.5, 30, -1.5), (-0.5, 30.5, -0.5), "bone", rot=(0, 0, 12))
+B("collar_l", "chest", (0.5, 30, -1.5), (3.5, 30.5, -0.5), "bone", rot=(0, 0, -12))
+B("blade_r", "chest", (-2.75, 26.5, 1.25), (-0.75, 29.5, 1.75), "bone", rot=(0, 0, -10))
+B("blade_l", "chest", (0.75, 26.5, 1.25), (2.75, 29.5, 1.75), "bone", rot=(0, 0, 10))
+B("spine_up", "chest", (-0.5, 25, 1.5), (0.5, 30, 2.0), "bone")
+# neck: long and thin, leaning forward from the shoulders
+B("neck", "neck", (-0.75, 29.5, -0.75), (0.75, 33.5, 0.75), rot=(-18, 0, 0), pivot=(0, 30, 0))
+B("tendon_r", "neck", (-1.0, 30, -1.0), (-0.5, 33, -0.5), "sunken", rot=(-18, 0, 0), pivot=(0, 30, 0))
+B("tendon_l", "neck", (0.5, 30, -1.0), (1.0, 33, -0.5), "sunken", rot=(-18, 0, 0), pivot=(0, 30, 0))
+# head: a small skull, taller than wide, pushed forward; the jaw hangs long below it
+B("skull", "head", (-1.75, 33.5, -2.5), (1.75, 38, 1.5), face=True)
+B("skull_top", "head", (-1.25, 38, -2.0), (1.25, 38.5, 1.0))
+B("skull_back", "head", (-1.5, 34, 1.5), (1.5, 37.5, 2.0))
+B("brow", "head", (-2.0, 36, -3.0), (2.0, 36.5, -2.5), "bone", face=True)
+B("cheek_r", "head", (-2.0, 34, -2.5), (-1.5, 35.5, -1.0), "bone", face=True)
+B("cheek_l", "head", (1.5, 34, -2.5), (2.0, 35.5, -1.0), "bone", face=True)
+B("nose", "head", (-0.5, 34.5, -3.0), (0.5, 35.5, -2.5), face=True)
+B("jaw", "jaw", (-1.5, 31.5, -3.0), (1.5, 34, 1.0), face=True)
+B("chin", "jaw", (-1.0, 31.0, -3.0), (1.0, 31.5, -1.5), face=True)
+
+# ------------------------------------------------------------------ legs and arms (R = -x, L = +x, like vanilla Bedrock)
 for side, sx in (("r", -1), ("l", 1)):
-    cx = 2 * sx
-    part(f"thigh_{side}", f"thigh_{side}", (2, 9, 2), (cx - 1, 9, -1))
-    part(f"shin_{side}", f"shin_{side}", (1.5, 7.5, 1.5), (cx - 0.75, 1.5, -0.75))
-    part(f"foot_{side}", f"foot_{side}", (3, 1.5, 5), (cx - 1.5, 0, -3))
-    ax = 3.75 * sx
-    part(f"upperarm_{side}", f"upperarm_{side}", (1.5, 10, 1.5), (ax - 0.75, 19, -0.75))
-    part(f"forearm_{side}", f"forearm_{side}", (1, 9, 1.5), (ax - 0.5, 10, -0.75))
-    part(f"palm_{side}", f"hand_{side}", (1, 2.5, 2), (ax - 0.5, 7.5, -1))
-    part(f"fingers_{side}", f"hand_{side}", (1, 2.5, 1.5), (ax - 0.5, 5, -0.75))
+    cx = 1.75 * sx
+    def X(a, b): return (min(cx + a * sx, cx + b * sx), max(cx + a * sx, cx + b * sx))
+    x0, x1 = cx - 1.0, cx + 1.0
+    B(f"thigh_hi_{side}", f"thigh_{side}", (x0, 13, -1.0), (x1, 18.5, 1.0))
+    B(f"thigh_lo_{side}", f"thigh_{side}", (cx - 0.75, 9.5, -0.75), (cx + 0.75, 13, 0.75))
+    B(f"knee_{side}", f"shin_{side}", (cx - 1.0, 8.0, -1.25), (cx + 1.0, 10, 0.75), "joint")
+    B(f"shin_{side}", f"shin_{side}", (cx - 0.5, 1.5, -0.5), (cx + 0.5, 8.5, 0.5))
+    B(f"shinbone_{side}", f"shin_{side}", (cx - 0.25, 2.5, -1.0), (cx + 0.25, 8, -0.5), "bone")
+    B(f"calf_{side}", f"shin_{side}", (cx - 0.5, 4.5, 0.5), (cx + 0.5, 7.5, 1.0))
+    B(f"heel_{side}", f"foot_{side}", (cx - 0.75, 0, -0.5), (cx + 0.75, 1.5, 1.0), "joint")
+    B(f"foot_{side}", f"foot_{side}", (cx - 1.0, 0, -3.5), (cx + 1.0, 1.0, -0.5))
+    for t in range(3):   # three long toes
+        tx = cx - 0.75 + t * 0.5 + (0.25 if t else 0)
+        B(f"toe{t}_{side}", f"foot_{side}", (tx - 0.25, 0, -4.5 + 0.5 * abs(t - 1)), (tx + 0.25, 0.5, -3.5), "joint")
 
-# pivots / parents
+    ax = 3.75 * sx
+    B(f"delt_{side}", f"upperarm_{side}", (ax - 1.0, 27, -1.0), (ax + 1.0, 29.5, 1.0))
+    B(f"upperarm_{side}", f"upperarm_{side}", (ax - 0.5, 19.5, -0.5), (ax + 0.5, 27, 0.5))
+    B(f"elbow_{side}", f"forearm_{side}", (ax - 0.75, 18, -0.75), (ax + 0.75, 20, 0.75), "joint")
+    B(f"forearm_hi_{side}", f"forearm_{side}", (ax - 0.5, 14, -0.75), (ax + 0.5, 18, 0.75))
+    B(f"forearm_lo_{side}", f"forearm_{side}", (ax - 0.5, 10, -0.5), (ax + 0.5, 14, 0.5))
+    B(f"palm_{side}", f"hand_{side}", (ax - 0.5, 7.5, -1.0), (ax + 0.5, 10, 1.0))
+    B(f"knuckles_{side}", f"hand_{side}", (ax - 0.5, 7.0, -1.0), (ax + 0.5, 7.5, 1.0), "joint")
+    for k in range(4):   # four long fingers hanging from the knuckles
+        fz = -1.0 + k * 0.5
+        B(f"finger{k}_{side}", f"hand_{side}", (ax - 0.25, 2.5 + (0.5 if k in (0, 3) else 0), fz), (ax + 0.25, 7.0, fz + 0.5), "finger")
+    B(f"thumb_{side}", f"hand_{side}", (ax - 0.25 - 0.5 * sx * 0, 5.5, -1.5), (ax + 0.25, 8.0, -1.0), "finger", rot=(-15, 0, 0))
+
+# pivots / parents: the same joints the animations were written for
 BONES = {
  "root": (None, (0, 0, 0)), "pelvis": ("root", (0, 18, 0)), "abdomen": ("pelvis", (0, 21, 0)),
  "chest": ("abdomen", (0, 25, 0)), "neck": ("chest", (0, 30, 0)), "head": ("neck", (0, 32, 0)),
- "jaw": ("head", (0, 34, 2)),
+ "jaw": ("head", (0, 34, 1)),
 }
 for side, sx in (("r", -1), ("l", 1)):
-    BONES[f"thigh_{side}"] = ("pelvis", (2 * sx, 18, 0)); BONES[f"shin_{side}"] = (f"thigh_{side}", (2 * sx, 9, 0))
-    BONES[f"foot_{side}"] = (f"shin_{side}", (2 * sx, 1.5, 0))
+    BONES[f"thigh_{side}"] = ("pelvis", (1.75 * sx, 18, 0)); BONES[f"shin_{side}"] = (f"thigh_{side}", (1.75 * sx, 9, 0))
+    BONES[f"foot_{side}"] = (f"shin_{side}", (1.75 * sx, 1.5, 0))
     BONES[f"upperarm_{side}"] = ("chest", (3.75 * sx, 29, 0)); BONES[f"forearm_{side}"] = (f"upperarm_{side}", (3.75 * sx, 19, 0))
     BONES[f"hand_{side}"] = (f"forearm_{side}", (3.75 * sx, 10, 0))
 
-# pack UV boxes
-def box_wh(sz): sx, sy, sz_ = sz; return int(2 * (sz_ + sx) * S), int((sz_ + sy) * S)
+def size(n): lo, hi = P[n]["lo"], P[n]["hi"]; return tuple(hi[i] - lo[i] for i in range(3))
+bad = [(n, size(n)) for n in P if any(abs(v * S - round(v * S)) > 1e-6 or v <= 0 for v in size(n))]
+assert not bad, bad
+
+# ------------------------------------------------------------------ UV packing (box layout, 1 texel border between boxes)
+def box_wh(n): sx, sy, sz = size(n); return int(2 * (sz + sx) * S) + 1, int((sz + sy) * S) + 1
 x = y = rowh = 0
-for n in sorted(P, key=lambda k: -box_wh(P[k]["size"])[1]):
-    w, h = box_wh(P[n]["size"])
+for n in sorted(P, key=lambda k: -box_wh(k)[1]):
+    w, h = box_wh(n)
     if x + w > TW: x, y, rowh = 0, y + rowh, 0
     P[n]["uv"] = (x, y); x += w; rowh = max(rowh, h)
 assert y + rowh <= TH, "texture too small"
 
 def faces(n):
-    sx, sy, sz = P[n]["size"]; u0, v0 = P[n]["uv"]
+    sx, sy, sz = size(n); u0, v0 = P[n]["uv"]
     w, h, d = int(sx * S), int(sy * S), int(sz * S)
     return {"up": (u0 + d, v0, w, d), "down": (u0 + d + w, v0, w, d), "east": (u0, v0 + d, d, h),
             "north": (u0 + d, v0 + d, w, h), "west": (u0 + d + w, v0 + d, d, h), "south": (u0 + d + w + d, v0 + d, w, h)}
 
-# geo
+# ------------------------------------------------------------------ geo
 bones = []
 for b, (par, piv) in BONES.items():
     bd = {"name": b, "pivot": list(piv)}
@@ -67,128 +116,88 @@ for b, (par, piv) in BONES.items():
     cubes = []
     for n, p in P.items():
         if p["bone"] != b: continue
-        f = faces(n); uvd = {}
-        for k, (fx, fy, fw, fh) in f.items():
+        uvd = {}
+        for k, (fx, fy, fw, fh) in faces(n).items():
             uvd[k] = {"uv": [fx, fy + fh if k == "down" else fy], "uv_size": [fw, -fh if k == "down" else fh]}
-        cubes.append({"origin": list(p["origin"]), "size": list(p["size"]), "uv": uvd})
+        c = {"origin": list(p["lo"]), "size": list(size(n)), "uv": uvd}
+        if p["rot"]:
+            piv2 = p["pivot"] or tuple((p["lo"][i] + p["hi"][i]) / 2 for i in range(3))
+            c["pivot"] = list(piv2); c["rotation"] = list(p["rot"])
+        cubes.append(c)
     if cubes: bd["cubes"] = cubes
     bones.append(bd)
 geo = {"format_version": "1.12.0", "minecraft:geometry": [{"description": {
     "identifier": "geometry.scp096", "texture_width": TW, "texture_height": TH,
     "visible_bounds_width": 3, "visible_bounds_height": 4, "visible_bounds_offset": [0, 1.25, 0]}, "bones": bones}]}
 
-# ---------- texture ----------
-SKIN = (214, 208, 198)
+# ------------------------------------------------------------------ texture: flat pale tones, a few shades per face, no gradients
+TONE = {"skin": (212, 206, 196), "sunken": (178, 170, 162), "bone": (226, 221, 210), "joint": (190, 178, 172), "finger": (198, 190, 182)}
+SHADE = {"up": 1.06, "north": 1.0, "east": 0.9, "west": 0.9, "south": 0.94, "down": 0.72}
 img = Image.new("RGBA", (TW, TH), (0, 0, 0, 0)); px = img.load()
-SHADE = {"up": 1.05, "north": 1.0, "east": 0.88, "west": 0.88, "south": 0.92, "down": 0.68}
 def clamp(v): return max(0, min(255, int(v)))
 def put(x, y, c, a=1.0):
-    if 0 <= x < TW and 0 <= y < TH:
-        o = px[x, y]; px[x, y] = tuple(clamp(o[i] * (1 - a) + c[i] * a) for i in range(3)) + (255,)
-
-def base(n):
+    o = px[x, y]; px[x, y] = tuple(clamp(o[i] * (1 - a) + c[i] * a) for i in range(3)) + (255,)
+for n, p in P.items():
+    base = TONE[p["tone"]]
     for k, (fx, fy, fw, fh) in faces(n).items():
         for j in range(fh):
-            g = 1.0 - 0.10 * (j / max(1, fh - 1))
             for i in range(fw):
-                s = SHADE[k] * g
-                c = SKIN; nz = rnd.randint(-9, 9)
-                px[fx + i, fy + j] = tuple(clamp(c[t] * s + nz) for t in range(3)) + (255,)
-for n in P: base(n)
+                s = SHADE[k]
+                if k not in ("up", "down") and fh >= 4 and j >= fh - max(1, fh // 6): s *= 0.9   # a darker band at the foot of each side
+                nz = rnd.choice((-5, -2, 0, 0, 0, 2, 5))   # a little pixel grain, in steps (no smooth noise)
+                px[fx + i, fy + j] = tuple(clamp(base[t] * s + nz) for t in range(3)) + (255,)
 
 def F(n, k): return faces(n)[k]
-def line(n, k, x0, y0, x1, y1, c, a=1.0):
-    fx, fy, fw, fh = F(n, k); steps = max(abs(x1 - x0), abs(y1 - y0), 1)
-    for t in range(steps + 1):
-        xx = round(x0 + (x1 - x0) * t / steps); yy = round(y0 + (y1 - y0) * t / steps)
-        if 0 <= xx < fw and 0 <= yy < fh: put(fx + xx, fy + yy, c, a)
-def dot(n, k, x0, y0, c, a=1.0): line(n, k, x0, y0, x0, y0, c, a)
-def rectf(n, k, x0, y0, w, h, c, a=1.0):
+def rect(n, k, x0, y0, w, h, c, a=1.0):
+    fx, fy, fw, fh = F(n, k)
     for j in range(h):
-        for i in range(w): dot(n, k, x0 + i, y0 + j, c, a)
+        for i in range(w):
+            if 0 <= x0 + i < fw and 0 <= y0 + j < fh: put(fx + x0 + i, fy + y0 + j, c, a)
 
-DARK = (96, 84, 84); SHAD = (150, 140, 134)
-# chest front: collarbones, sternum, ribs
-line("chest", "north", 1, 1, 12, 1, SHAD, .9); line("chest", "north", 6, 1, 6, 9, SHAD, .8)
-for r in (3, 5, 7, 9):
-    line("chest", "north", 1, r, 5, r + 1, DARK, .55); line("chest", "north", 8, r + 1, 12, r, DARK, .55)
-# chest back: spine and shoulder blades
-for r in range(0, 10, 2): dot("chest", "south", 6, r, DARK, .8); dot("chest", "south", 7, r, DARK, .8)
-line("chest", "south", 1, 2, 4, 5, SHAD, .7); line("chest", "south", 9, 5, 12, 2, SHAD, .7)
-for r in (4, 6, 8): line("chest", "south", 2, r, 4, r, SHAD, .5); line("chest", "south", 9, r, 11, r, SHAD, .5)
-# abdomen: sunken, hip bones, navel; spine behind
-rectf("abdomen", "north", 2, 2, 6, 5, SHAD, .35); dot("abdomen", "north", 5, 5, DARK, .8)
-for r in range(0, 8, 2): dot("abdomen", "south", 5, r, DARK, .8)
-# head front: brow, sockets, pale eyes, nose
-fx, fy, fw, fh = F("head", "north")
-rectf("head", "north", 0, 2, 10, 1, SHAD, .8)
-for ex in (1, 6):
-    rectf("head", "north", ex, 3, 3, 3, (55, 42, 44), .9)
-    rectf("head", "north", ex + 1, 4, 1, 1, (238, 236, 230))   # pale unpigmented eye
-rectf("head", "north", 4, 4, 2, 3, SHAD, .7); dot("head", "north", 4, 6, DARK, .7); dot("head", "north", 5, 6, DARK, .7)
-for k in ("east", "west"): rectf("head", k, 2, 2, 2, 3, SHAD, .6)    # ears
-# jaw front: lip line, teeth, chin
-rectf("jaw", "north", 0, 0, 8, 1, (70, 40, 44), .9)
-for i in range(1, 8, 2): rectf("jaw", "north", i, 1, 1, 1, (228, 222, 205))
-# mouth interior + teeth on jaw top and head underside (visible when the mouth opens)
-for n, k in (("jaw", "up"), ("head", "down")):
-    fx, fy, fw, fh = F(n, k)
-    rectf(n, k, 0, 0, fw, fh, (52, 16, 20), .95)
-    for i in range(0, fw, 2):
-        dot(n, k, i, 0, (228, 222, 205)); dot(n, k, i, fh - 1, (228, 222, 205))
-    for j in range(1, fh - 1, 2): dot(n, k, 0, j, (228, 222, 205)); dot(n, k, fw - 1, j, (228, 222, 205))
-# hands and fingers
-for s in ("r", "l"):
-    for i in range(0, 3, 1): line(f"fingers_{s}", "north", i, 0, i, 4, DARK, .5)
-    rectf(f"fingers_{s}", "down", 0, 0, 3, 3, (70, 62, 56), .8)
-    rectf(f"fingers_{s}", "north", 0, 4, 3, 1, (70, 62, 56), .7)
-    line(f"palm_{s}", "south", 1, 1, 3, 3, DARK, .5)
-# feet toes
-for s in ("r", "l"): [line(f"foot_{s}", "north", i, 0, i, 2, DARK, .4) for i in (1, 3, 5)]
-# veins and bruises (deterministic scatter)
-for n in P:
-    if n in ("head", "jaw"): continue
-    for _ in range(2):
-        k = rnd.choice(["north", "south", "east", "west"]); fx, fy, fw, fh = F(n, k)
-        if fw < 3 or fh < 4: continue
-        x0, y0 = rnd.randrange(fw), rnd.randrange(fh // 2)
-        line(n, k, x0, y0, min(fw - 1, x0 + rnd.randint(-2, 2)), min(fh - 1, y0 + rnd.randint(3, max(3, fh // 2))), (160, 164, 186), .55)
-for n, k, x0, y0 in (("chest", "north", 9, 5), ("upperarm_l", "west", 0, 8), ("thigh_r", "north", 1, 6), ("forearm_r", "east", 0, 6)):
-    rectf(n, k, x0, y0, 2, 2, (150, 112, 128), .55)
+DARK = (92, 80, 82); MOUTH = (58, 20, 24); TEETH = (232, 226, 210); VEIN = (150, 156, 184); BRUISE = (152, 112, 126)
+# face: deep dark sockets with small pale eyes, nostrils, a lip line and teeth (the face is never shown up close in the game)
+fx, fy, fw, fh = F("skull", "north")   # 7 x 9
+rect("skull", "north", 0, 3, 3, 3, (52, 40, 42), .95); rect("skull", "north", 4, 3, 3, 3, (52, 40, 42), .95)
+rect("skull", "north", 1, 4, 1, 1, (236, 234, 228)); rect("skull", "north", 5, 4, 1, 1, (236, 234, 228))
+rect("nose", "north", 0, 1, 1, 1, DARK, .8); rect("nose", "north", 1, 1, 1, 1, DARK, .8)
+rect("jaw", "north", 0, 0, 6, 1, (80, 44, 48), .9)
+for i in range(0, 6, 2): rect("jaw", "north", i, 1, 1, 1, TEETH)
+for n, k in (("jaw", "up"), ("skull", "down")):   # mouth inside, seen when the jaw drops
+    fx, fy, fw, fh = F(n, k); rect(n, k, 0, 0, fw, fh, MOUTH, .95)
+    for i in range(0, fw, 2): rect(n, k, i, 0, 1, 1, TEETH)
+# ribs and sternum get a shadow line under them; the waist a shadow under the ribcage
+for i in range(3):
+    fx, fy, fw, fh = F(f"rib_{i}", "down"); rect(f"rib_{i}", "down", 0, 0, fw, fh, (140, 132, 126), .7)
+rect("waist", "north", 0, 0, 8, 1, (140, 132, 126), .8)
+# fingertips and toes: dark nails
+for side in ("r", "l"):
+    for k in range(4):
+        fx, fy, fw, fh = F(f"finger{k}_{side}", "north"); rect(f"finger{k}_{side}", "north", 0, fh - 1, fw, 1, (110, 96, 92), .9)
+        rect(f"finger{k}_{side}", "down", 0, 0, 1, 1, (110, 96, 92), .9)
+    for t in range(3): rect(f"toe{t}_{side}", "north", 0, 0, 1, 1, (120, 104, 100), .8)
+# a few veins and bruises, sparse, as straight pixel lines and squares
+for n, k, x0, y0, h in (("thigh_hi_r", "north", 1, 2, 6), ("forearm_hi_l", "east", 1, 1, 5), ("upperarm_r", "west", 0, 3, 7), ("shin_l", "north", 1, 3, 6)):
+    rect(n, k, x0, y0, 1, h, VEIN, .55)
+for n, k, x0, y0 in (("ribcage", "north", 7, 2), ("thigh_hi_l", "east", 1, 5), ("forearm_lo_r", "north", 0, 3)):
+    rect(n, k, x0, y0, 2, 2, BRUISE, .55)
+
+os.makedirs(os.path.join(RES, "textures", "entity"), exist_ok=True)
 img.save(os.path.join(RES, "textures", "entity", "scp096.png"))
-
-# censored version: gray mosaic over the face
+# censored version: a grey mosaic over every part of the face
 cen = img.copy(); cp = cen.load(); cr = random.Random(7)
-for n, k in (("head", "north"), ("jaw", "north")):
-    fx, fy, fw, fh = F(n, k)
-    for bj in range(0, fh, 2):
-        for bi in range(0, fw, 2):
-            g = cr.randint(30, 125)
-            for j in range(bj, min(fh, bj + 2)):
-                for i in range(bi, min(fw, bi + 2)): cp[fx + i, fy + j] = (g, g, g + 4, 255)
+for n, p in P.items():
+    if not p["face"]: continue
+    for k in (("north",) if n == "skull" else ("north", "east", "west", "down", "up")):
+        fx, fy, fw, fh = F(n, k)
+        for bj in range(0, fh, 2):
+            for bi in range(0, fw, 2):
+                g = cr.randint(30, 125)
+                for j in range(bj, min(fh, bj + 2)):
+                    for i in range(bi, min(fw, bi + 2)): cp[fx + i, fy + j] = (g, g, g + 4, 255)
 cen.save(os.path.join(RES, "textures", "entity", "scp096_censored.png"))
 with open(os.path.join(RES, "geo", "entity", "scp096.geo.json"), "w") as f: json.dump(geo, f, indent=1)
+print("ok", len(P), "parts, height", max(p["hi"][1] for p in P.values()) / 16, "blocks")
 
-# ---------- preview (orthographic, uses the same UV layout) ----------
-def render(tex, view, sc=12):
-    W, H = 14 * sc, 40 * sc; im = Image.new("RGBA", (W, H), (28, 30, 34, 255))
-    items = list(P.items())
-    face = {"front": "north", "side": "east", "back": "south"}[view]
-    key = {"front": lambda it: -(it[1]["origin"][2] + it[1]["size"][2] / 2), "back": lambda it: it[1]["origin"][2],
-           "side": lambda it: it[1]["origin"][0]}[view]
-    for n, p in sorted(items, key=key):
-        ox, oy, oz = p["origin"]; sx, sy, sz = p["size"]
-        fx, fy, fw, fh = faces(n)[face]; crop = tex.crop((fx, fy, fx + fw, fy + fh))
-        if view == "front": u0, uw = -(ox + sx), sx
-        elif view == "back": u0, uw = ox, sx
-        else: u0, uw = -(oz + sz), sz
-        crop = crop.resize((int(uw * sc), int(sy * sc)), Image.NEAREST)
-        im.alpha_composite(crop, (int((u0 + 7) * sc), int((39 - oy - sy) * sc)))
-    return im
-tex = Image.open(os.path.join(RES, "textures", "entity", "scp096.png")); cen = Image.open(os.path.join(RES, "textures", "entity", "scp096_censored.png"))
-views = [render(tex, "front"), render(tex, "side"), render(tex, "back"), render(cen, "front")]
-sheet = Image.new("RGBA", (sum(v.width for v in views), views[0].height)); xx = 0
-for v in views: sheet.paste(v, (xx, 0)); xx += v.width
-sheet.convert("RGB").save(os.path.join(OUT_PREVIEW, "scp096-preview.png"))
-tex.resize((TW * 3, TH * 3), Image.NEAREST).save(os.path.join(OUT_PREVIEW, "scp096-texture-3x.png"))
-print("ok", len(P), "parts")
+if len(sys.argv) > 1:   # preview sheet from all sides (censored), with the turntable renderer
+    subprocess.run([sys.executable, os.path.join(HERE, "render_model.py"), os.path.join(RES, "geo", "entity", "scp096.geo.json"),
+                    os.path.join(RES, "textures", "entity", "scp096_censored.png"), sys.argv[1], "--label", "SCP-096", "--size", "420"], check=True)
